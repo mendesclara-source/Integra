@@ -1,296 +1,1290 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Integra+ | Em construção</title>
-  <meta name="description" content="Integra+ — entregamos integrações web para o seu negócio. Site em construção.">
-  <link rel="icon" href="2a09c5247577440dbf138e82f9b47e97.jpg">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Integra+ | Trilhas de Conhecimento Corporativo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#131B36',
+              dark: '#0B1120',
+              cardDark: '#131C31',
+              blue: '#1D72F3',
+              teal: '#0FA39C',
+              purple: '#6E38F7',
+              light: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
-    :root {
-      --navy: #141a3a;
-      --blue: #2f7bf5;
-      --teal: #1fa08c;
-      --purple: #7b4df0;
-      --bg: #f3f5fa;
-      --muted: #5b6283;
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-      color: var(--navy);
-      background: var(--bg);
-      overflow-x: hidden;
-      position: relative;
-    }
-
-    /* Manchas de cor suaves no fundo, inspiradas nas barras da logo */
-    body::before,
-    body::after {
-      content: "";
-      position: fixed;
-      width: 42vmax;
-      height: 42vmax;
-      border-radius: 50%;
-      filter: blur(90px);
-      opacity: .28;
-      z-index: -1;
-    }
-    body::before {
-      background: var(--blue);
-      top: -18vmax;
-      left: -14vmax;
-    }
-    body::after {
-      background: var(--purple);
-      bottom: -20vmax;
-      right: -14vmax;
-    }
-
-    /* Canvas da "tinta" que acompanha o mouse */
-    #ink {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: 0;
-      pointer-events: none;
-      filter: blur(18px) saturate(1.2);
-      opacity: .75;
-    }
-
-    main, footer { position: relative; z-index: 1; } /* conteúdo sempre acima da tinta */
-
-    main {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 3rem 1.5rem;
-    }
-
-    .logo {
-      width: min(208px, 48vw);
-      height: auto;
-      border-radius: 22px;
-      background: #fff; /* cartão opaco: a tinta passa inteiramente por baixo */
-      box-shadow: 0 18px 40px -18px rgba(20, 26, 58, .35), 0 0 0 1px rgba(20, 26, 58, .05);
-      animation: float 6s ease-in-out infinite;
-    }
-
-    h1 {
-      margin-top: 1.6rem;
-      font-size: clamp(1.6rem, 4.4vw, 2.9rem);
-      font-weight: 800;
-      line-height: 1.1;
-      letter-spacing: -.02em;
-      max-width: 16ch;
-    }
-    h1 .grad {
-      background: linear-gradient(90deg, var(--blue), var(--teal), var(--purple));
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    p.lead {
-      margin-top: .8rem;
-      max-width: 27rem;
-      font-size: clamp(.9rem, 1.8vw, .92rem);
-      line-height: 1.6;
-      color: var(--muted);
-    }
-
-
-    footer {
-      padding: 1.2rem;
-      text-align: center;
-      font-size: .75rem;
-      color: var(--muted);
-    }
-
-    @keyframes float {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-10px); }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { animation: none !important; transition: none !important; }
+    .animate-view {
+      animation: fadeIn 0.3s ease-out forwards;
     }
   </style>
 </head>
-<body>
-  <canvas id="ink" aria-hidden="true"></canvas>
+<body class="bg-brand-light text-brand-navy dark:bg-brand-dark dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-purple selection:text-white">
 
-  <main>
-    <img class="logo" src="2a09c5247577440dbf138e82f9b47e97.jpg" alt="Logo da Integra+">
+  <!-- Cabeçalho Fixo (Navbar) -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/90 dark:bg-brand-dark/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        
+        <!-- Logo Integra+ (Adaptável ao Tema Claro e Escuro) -->
+        <a href="#inicio" onclick="navigateTo('inicio', event)" class="flex items-center gap-3 group focus:outline-none shrink-0">
+          <svg class="h-12 w-auto transition-transform duration-300 group-hover:scale-105" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Integra+">
+            <!-- Símbolo Integral (∫) -->
+            <path class="fill-[#131B36] dark:fill-white transition-colors duration-300" d="M74 14C66 14 61 20 59 31L51 73C49 82 44 86 38 86C33 86 30 83 30 79C30 75.5 32.5 73 36 73C39 73 41.5 75 42 78C44 77 45.5 74 46.5 69L54.5 27C56.5 16 63 8 73 8C79 8 83 11.5 83 16C83 19.5 80.5 22 77 22C74 22 71.5 20 71 17C72 15.5 73 14.5 74 14Z"/>
+            <!-- Barra 1: Azul Vibrante (#1D72F3) -->
+            <path d="M68 35C68 32.5 70.5 31 72.8 32.2L82 37C83.5 37.8 84.5 39.3 84.5 41V74C84.5 75.7 83.5 77.2 82 78L72.8 82.8C70.5 84 68 82.5 68 80V35Z" fill="#1D72F3"/>
+            <!-- Barra 2: Verde-Água / Teal (#0FA39C) -->
+            <path d="M91 25C91 22.5 93.5 21 95.8 22.2L105 27C106.5 27.8 107.5 29.3 107.5 31V74C107.5 75.7 106.5 77.2 105 78L95.8 82.8C93.5 84 91 82.5 91 80V25Z" fill="#0FA39C"/>
+            <!-- Barra 3: Roxo Vibrante (#6E38F7) -->
+            <path d="M114 35C114 32.5 116.5 31 118.8 32.2L128 37C129.5 37.8 130.5 39.3 130.5 41V74C130.5 75.7 129.5 77.2 128 78L118.8 82.8C116.5 84 114 82.5 114 80V35Z" fill="#6E38F7"/>
+            <!-- Tipografia Integra+ -->
+            <text x="16" y="112" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8" class="fill-[#131B36] dark:fill-white transition-colors duration-300">Integra<tspan fill="#6E38F7">+</tspan></text>
+          </svg>
+        </a>
 
-    <h1>Estamos construindo algo <span class="grad">integrado</span> para você.</h1>
+        <!-- Navegação Desktop -->
+        <nav class="hidden lg:flex items-center space-x-1" aria-label="Menu Principal">
+          <a href="#inicio" onclick="navigateTo('inicio', event)" data-nav="inicio" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-brand-navy dark:text-white hover:text-brand-blue hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">
+            Início
+          </a>
+          <a href="#quem-somos" onclick="navigateTo('quem-somos', event)" data-nav="quem-somos" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-teal hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">
+            Quem Somos
+          </a>
+          <a href="#equipe" onclick="navigateTo('equipe', event)" data-nav="equipe" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-purple hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">
+            Equipe
+          </a>
+          <a href="#extensao" onclick="navigateTo('extensao', event)" data-nav="extensao" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-blue hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">
+            Ações de Extensão
+          </a>
+          <a href="#contato" onclick="navigateTo('contato', event)" data-nav="contato" class="nav-link px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-teal hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">
+            Sede & Contato
+          </a>
+        </nav>
 
-    <p class="lead">
-      A <strong>Integra+</strong> entrega integrações web para o seu negócio,
-      independente do que você precise!
-    </p>
-    <p class="lead">Nosso site chega em breve!</p>
+        <!-- Controles à Direita (Tema Escuro + CTA + Menu Mobile) -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Botão Alternar Tema Claro / Escuro -->
+          <button id="theme-toggle" type="button" onclick="toggleTheme()" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-navy dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Alternar tema claro ou escuro" title="Alternar Tema">
+            <!-- Ícone Sol (Visível no modo escuro) -->
+            <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <!-- Ícone Lua (Visível no modo claro) -->
+            <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <button onclick="openDemoModal()" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-brand-navy dark:bg-brand-blue hover:bg-brand-blue dark:hover:bg-blue-600 text-white text-sm font-semibold shadow-sm hover:shadow-md transition-all duration-200 items-center gap-2 cursor-pointer">
+            <span>Solicitar Demo</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </button>
+
+          <!-- Botão Menu Mobile -->
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-brand-navy dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800 focus:outline-none" aria-expanded="false" aria-label="Abrir menu">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Menu Dropdown Mobile -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-brand-cardDark border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-1.5 shadow-lg">
+      <a href="#inicio" onclick="navigateTo('inicio', event)" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-brand-navy dark:text-white hover:bg-slate-50 dark:hover:bg-slate-800">Início</a>
+      <a href="#quem-somos" onclick="navigateTo('quem-somos', event)" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Quem Somos</a>
+      <a href="#equipe" onclick="navigateTo('equipe', event)" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Equipe</a>
+      <a href="#extensao" onclick="navigateTo('extensao', event)" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Ações de Extensão</a>
+      <a href="#contato" onclick="navigateTo('contato', event)" class="mobile-nav-link block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Sede & Contato</a>
+      <div class="pt-2">
+        <button onclick="openDemoModal()" class="w-full py-3 px-4 rounded-xl bg-brand-purple text-white font-semibold text-center shadow-sm">
+          Solicitar Demonstração
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- CONTEÚDO PRINCIPAL (VIEWS SPA / SEÇÕES)                               -->
+  <!-- ===================================================================== -->
+  <main id="main-views" class="pt-20">
+
+    <!-- VIEW 1: PÁGINA INICIAL (INÍCIO + QUEM SOMOS + EQUIPE + EXTENSÃO + CONTATO) -->
+    <div id="home-views-wrapper">
+
+      <!-- Seção Hero (Início) -->
+      <section id="inicio" class="pt-10 pb-16 md:pt-16 md:pb-24 relative overflow-hidden">
+        <div class="absolute top-20 left-10 w-72 h-72 bg-brand-blue/10 dark:bg-brand-blue/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute bottom-10 right-10 w-80 h-80 bg-brand-purple/10 dark:bg-brand-purple/20 rounded-full blur-3xl -z-10"></div>
+        <div class="absolute top-40 right-1/3 w-64 h-64 bg-brand-teal/10 dark:bg-brand-teal/15 rounded-full blur-3xl -z-10"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+            
+            <!-- Conteúdo Textual Hero -->
+            <div class="lg:col-span-6 space-y-6 text-center lg:text-left">
+              <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white dark:bg-brand-cardDark border border-slate-200 dark:border-slate-700 shadow-sm text-xs sm:text-sm font-semibold text-brand-navy dark:text-slate-200">
+                <span class="flex h-2.5 w-2.5 rounded-full bg-brand-teal animate-pulse"></span>
+                <span>Treinamentos Corporativos Inteligentes & Interativos</span>
+              </div>
+
+              <h1 class="font-display text-4xl sm:text-5xl lg:text-[3.25rem] font-extrabold tracking-tight text-brand-navy dark:text-white leading-[1.15]">
+                Transforme capacitação em <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-blue via-brand-teal to-brand-purple">trilhas de conhecimento</span> envolventes.
+              </h1>
+
+              <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                O <strong class="text-brand-navy dark:text-white">Integra+</strong> cria uma ponte dinâmica entre treinadores e colaboradores. Estruture jornadas de aprendizagem leves, proveitosas e instigantes para acelerar o desenvolvimento da sua equipe.
+              </p>
+
+              <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                <button onclick="openDemoModal()" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-brand-blue hover:bg-blue-700 text-white font-semibold shadow-lg shadow-brand-blue/25 transition-all duration-200 flex items-center justify-center gap-2 cursor-pointer">
+                  <span>Criar Minha Trilha</span>
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+                </button>
+                <a href="#quem-somos" onclick="navigateTo('quem-somos', event)" class="w-full sm:w-auto px-7 py-3.5 rounded-2xl bg-white dark:bg-brand-cardDark hover:bg-slate-50 dark:hover:bg-slate-800 text-brand-navy dark:text-white border border-slate-200 dark:border-slate-700 font-semibold shadow-sm transition-all duration-200 flex items-center justify-center gap-2">
+                  <span>Quem Somos</span>
+                </a>
+              </div>
+
+              <!-- Indicadores de Valor -->
+              <div class="pt-6 grid grid-cols-3 gap-4 border-t border-slate-200/80 dark:border-slate-800 max-w-lg mx-auto lg:mx-0">
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-brand-blue">+Leve</p>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Experiência fluida</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-brand-teal">+Interativo</p>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Engajamento real</p>
+                </div>
+                <div>
+                  <p class="font-display text-2xl font-extrabold text-brand-purple">+Eficiente</p>
+                  <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-medium">Resultados claros</p>
+                </div>
+              </div>
+            </div>
+
+            <!-- Simulador Interativo de Trilha de Conhecimento -->
+            <div class="lg:col-span-6">
+              <div class="bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-xl shadow-slate-200/60 dark:shadow-none p-6 sm:p-8 relative">
+                <div class="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-slate-100 dark:border-slate-800">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">Prévia da Plataforma</span>
+                    <h2 class="font-display text-lg sm:text-xl font-bold text-brand-navy dark:text-white">Trilha: Integração & Cultura</h2>
+                  </div>
+                  <div class="flex items-center gap-2 bg-slate-50 dark:bg-slate-800/80 px-3 py-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Progresso:</span>
+                    <span id="track-progress-text" class="text-sm font-extrabold text-brand-teal">67%</span>
+                  </div>
+                </div>
+
+                <!-- Barra de Progresso Tri-Color -->
+                <div class="w-full h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden my-5 p-0.5">
+                  <div id="track-progress-bar" class="h-full rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-purple transition-all duration-500" style="width: 67%;"></div>
+                </div>
+
+                <!-- Seletor de Trilhas Rápidas -->
+                <div class="flex gap-2 mb-5 overflow-x-auto pb-1">
+                  <button onclick="selectTrack('onboarding')" id="tab-onboarding" class="track-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-brand-navy text-white transition-all cursor-pointer whitespace-nowrap">
+                    Onboarding
+                  </button>
+                  <button onclick="selectTrack('lideranca')" id="tab-lideranca" class="track-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer whitespace-nowrap">
+                    Liderança Ágil
+                  </button>
+                  <button onclick="selectTrack('tech')" id="tab-tech" class="track-tab px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-all cursor-pointer whitespace-nowrap">
+                    Segurança & Dados
+                  </button>
+                </div>
+
+                <!-- Lista Interativa de Módulos -->
+                <div id="modules-container" class="space-y-3"></div>
+
+                <p class="text-xs text-slate-400 mt-4 text-center">
+                  Clique nos módulos acima para simular a conclusão da trilha de aprendizagem.
+                </p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- Seção Plataforma / Recursos -->
+      <section id="plataforma" class="py-16 md:py-24 bg-white dark:bg-brand-cardDark/40 border-y border-slate-200/70 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-14">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Como Funciona</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white mt-2">
+              A ponte ideal entre treinadores e colaboradores
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg">
+              Desenvolvemos recursos pensados para eliminar treinamentos cansativos e transformar cada etapa em uma jornada prática.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="rounded-3xl bg-brand-light dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-2xl bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-brand-navy dark:text-white mb-3">Trilhas Personalizadas</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                Crie sequências modulares de aprendizagem sob medida para cada setor, cargo ou nível de experiência dentro da empresa.
+              </p>
+            </div>
+
+            <div class="rounded-3xl bg-brand-light dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-2xl bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-brand-navy dark:text-white mb-3">Conexão Direta</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                Aproxime treinadores e estudantes com feedbacks contínuos, desafios rápidos e acompanhamento humanizado em cada etapa.
+              </p>
+            </div>
+
+            <div class="rounded-3xl bg-brand-light dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-8 hover:shadow-lg hover:-translate-y-1 transition-all duration-300">
+              <div class="w-12 h-12 rounded-2xl bg-brand-purple/10 dark:bg-brand-purple/20 text-brand-purple flex items-center justify-center mb-6">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <h3 class="font-display text-xl font-bold text-brand-navy dark:text-white mb-3">Aprendizado Instigante</h3>
+              <p class="text-slate-600 dark:text-slate-300 text-sm leading-relaxed">
+                Conteúdos dinâmicos, micro-aprendizagem e marcos visuais de conquista que mantêm a motivação em alta do início ao fim.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SEÇÃO "QUEM SOMOS" (Com subtítulo "Nossa História" + Foto do Grupo)   -->
+      <!-- ===================================================================== -->
+      <section id="quem-somos" class="py-20 md:py-28 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          
+          <!-- Cabeçalho da Seção: Título "Quem Somos" + Subtítulo "Nossa História" -->
+          <div class="max-w-3xl mb-12">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal text-xs font-bold uppercase tracking-wider mb-3">
+              <span>Sobre a Integra+</span>
+            </div>
+            <h2 class="font-display text-3xl sm:text-5xl font-extrabold text-brand-navy dark:text-white tracking-tight">
+              Quem Somos
+            </h2>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-brand-blue dark:text-brand-teal mt-2 flex items-center gap-2.5">
+              <span class="w-8 h-1 rounded-full bg-gradient-to-r from-brand-blue via-brand-teal to-brand-purple inline-block"></span>
+              <span>Nossa História</span>
+            </h3>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            
+            <!-- Narrativa + Espaço para Foto do Grupo Reunido -->
+            <div class="lg:col-span-7 space-y-8">
+              <div class="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed bg-white dark:bg-brand-cardDark p-6 sm:p-8 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-sm">
+                <p>
+                  A história da <strong class="text-brand-navy dark:text-white">Integra+</strong> começou com um grupo de estudantes do <strong class="text-brand-blue">IFSP (Instituto Federal de São Paulo)</strong> que buscavam criar seu projeto para a matéria de <strong class="text-brand-navy dark:text-white">Extensão</strong>.
+                </p>
+                <p>
+                  Através de <strong class="text-brand-teal">pesquisa de campo</strong> e muitas conversas entre o grupo sobre os desafios reais enfrentados na capacitação de pessoas, resolvemos criar o <strong class="text-brand-navy dark:text-white">Integra+ em outubro de 2026</strong>.
+                </p>
+                <p>
+                  Nosso objetivo é <strong class="text-brand-purple">criar uma ponte entre estudantes e treinadores</strong>, para que o aprendizado seja feito de forma leve e interativa através dessa plataforma que torna essa etapa proveitosa, eficiente e instigante.
+                </p>
+              </div>
+
+              <!-- Espaço Dedicado para a Foto do Grupo Reunido -->
+              <div class="bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
+                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                  <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">Registro da Equipe</span>
+                    <h4 class="font-display text-lg sm:text-xl font-bold text-brand-navy dark:text-white">Nosso Grupo Reunido • IFSP</h4>
+                  </div>
+                  <label for="group-photo-input" class="px-4 py-2 rounded-xl bg-brand-navy dark:bg-brand-blue hover:bg-brand-blue text-white text-xs font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    <span>Adicionar Foto do Grupo</span>
+                  </label>
+                  <input id="group-photo-input" type="file" accept="image/*" class="hidden" onchange="handleGroupPhotoUpload(event)" />
+                </div>
+
+                <!-- Moldura da Foto (Exibe placeholder elegante ou a imagem carregada) -->
+                <div id="group-photo-frame" onclick="document.getElementById('group-photo-input').click()" class="relative group rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-teal dark:hover:border-brand-teal bg-brand-light dark:bg-slate-900/60 overflow-hidden aspect-[16/9] flex flex-col items-center justify-center text-center p-6 cursor-pointer transition-all">
+                  
+                  <!-- Placeholder Visual (visível até que a foto seja inserida) -->
+                  <div id="group-photo-placeholder" class="space-y-3 max-w-md">
+                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue/15 via-brand-teal/15 to-brand-purple/15 text-brand-teal flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
+                      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+                    </div>
+                    <p class="font-display font-bold text-brand-navy dark:text-white text-base">
+                      Espaço reservado para a foto oficial do grupo reunido
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+                      Clique aqui ou no botão acima para selecionar e visualizar a foto dos fundadores (Carlos, Fernando, Isaac, Larissa e Maria Clara).
+                    </p>
+                  </div>
+
+                  <!-- Imagem Carregada -->
+                  <img id="group-photo-preview" src="" alt="Foto do grupo Integra+ reunido" class="hidden w-full h-full object-cover absolute inset-0" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Linha do Tempo Visual -->
+            <div class="lg:col-span-5 space-y-6">
+              <div class="bg-brand-navy dark:bg-brand-cardDark text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-800 relative overflow-hidden">
+                <div class="flex gap-1.5 mb-6">
+                  <span class="w-3 h-8 rounded-sm bg-brand-blue"></span>
+                  <span class="w-3 h-10 rounded-sm bg-brand-teal -mt-1"></span>
+                  <span class="w-3 h-8 rounded-sm bg-brand-purple"></span>
+                </div>
+
+                <h4 class="font-display text-2xl font-bold mb-6">Linha do Tempo</h4>
+
+                <div class="space-y-8 relative before:absolute before:inset-0 before:ml-4 before:-translate-x-px before:h-full before:w-0.5 before:bg-slate-700">
+                  <div class="relative flex items-start gap-5">
+                    <div class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10">
+                      <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-wider text-brand-blue">O Início • IFSP</span>
+                      <h5 class="font-bold text-lg mt-0.5">Projeto de Extensão</h5>
+                      <p class="text-sm text-slate-300 mt-1">Cinco estudantes do Instituto Federal de São Paulo unem forças para resolver dores reais de capacitação e treinamento.</p>
+                    </div>
+                  </div>
+
+                  <div class="relative flex items-start gap-5">
+                    <div class="w-8 h-8 rounded-full bg-brand-teal flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10">
+                      <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">Descoberta & Validação</span>
+                      <h5 class="font-bold text-lg mt-0.5">Pesquisa de Campo</h5>
+                      <p class="text-sm text-slate-300 mt-1">Conversas e entrevistas mostram a necessidade de uma ponte mais humana, leve e interativa entre quem ensina e quem aprende.</p>
+                    </div>
+                  </div>
+
+                  <div class="relative flex items-start gap-5">
+                    <div class="w-8 h-8 rounded-full bg-brand-purple flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10">
+                      <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                    </div>
+                    <div>
+                      <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">Outubro de 2026</span>
+                      <h5 class="font-bold text-lg mt-0.5">Nasce o Integra+</h5>
+                      <p class="text-sm text-slate-300 mt-1">Criação da plataforma focada em trilhas de conhecimento proveitosas, eficientes e instigantes.</p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Pilares Resumidos -->
+              <div class="grid grid-cols-3 gap-3">
+                <div class="bg-white dark:bg-brand-cardDark p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800 text-center">
+                  <div class="w-8 h-8 rounded-xl bg-brand-blue text-white flex items-center justify-center font-bold text-xs mx-auto mb-2">01</div>
+                  <h5 class="font-bold text-brand-navy dark:text-white text-xs sm:text-sm">Leve</h5>
+                </div>
+                <div class="bg-white dark:bg-brand-cardDark p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800 text-center">
+                  <div class="w-8 h-8 rounded-xl bg-brand-teal text-white flex items-center justify-center font-bold text-xs mx-auto mb-2">02</div>
+                  <h5 class="font-bold text-brand-navy dark:text-white text-xs sm:text-sm">Interativo</h5>
+                </div>
+                <div class="bg-white dark:bg-brand-cardDark p-4 rounded-2xl border border-slate-200/70 dark:border-slate-800 text-center">
+                  <div class="w-8 h-8 rounded-xl bg-brand-purple text-white flex items-center justify-center font-bold text-xs mx-auto mb-2">03</div>
+                  <h5 class="font-bold text-brand-navy dark:text-white text-xs sm:text-sm">Eficiente</h5>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SEÇÃO "EQUIPE" (Cards que abrem Página Dedicada do Integrante)        -->
+      <!-- ===================================================================== -->
+      <section id="equipe" class="py-20 md:py-28 bg-white dark:bg-brand-cardDark/40 border-t border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-purple">Fundadores</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white mt-2">
+              Conheça a Equipe Integra+
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg">
+              Clique sobre qualquer integrante para abrir a página dedicada com o card ampliado, história e atribuições no projeto.
+            </p>
+          </div>
+
+          <!-- Grid Responsivo dos 5 Criadores -->
+          <div id="team-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SEÇÃO "AÇÕES DE EXTENSÃO" (Espaço modular para futuras iniciativas)   -->
+      <!-- ===================================================================== -->
+      <section id="extensao" class="py-20 md:py-28 border-t border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
+            <div class="max-w-2xl">
+              <span class="text-xs font-bold uppercase tracking-widest text-brand-teal">Compromisso Social & Acadêmico</span>
+              <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white mt-2">
+                Ações de Extensão
+              </h2>
+              <p class="text-slate-600 dark:text-slate-300 mt-3 text-base sm:text-lg">
+                Espaço dedicado ao registro de oficinas, pesquisas de campo e atividades de extensão realizadas pelo grupo do IFSP junto à comunidade e empresas parceiras.
+              </p>
+            </div>
+            <button onclick="openExtensionModal()" class="self-start md:self-auto px-5 py-3 rounded-2xl bg-brand-teal hover:bg-teal-600 text-white text-sm font-semibold shadow-sm transition-all inline-flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+              <span>Registrar Nova Ação</span>
+            </button>
+          </div>
+
+          <!-- Grid de Ações de Extensão (Slots preparados para publicação futura) -->
+          <div id="extension-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+        </div>
+      </section>
+
+      <!-- ===================================================================== -->
+      <!-- SEÇÃO "SEDE & CONTATO" (Localização e Canais de Atendimento)          -->
+      <!-- ===================================================================== -->
+      <section id="contato" class="py-20 md:py-28 bg-white dark:bg-brand-cardDark/40 border-t border-slate-200/80 dark:border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div class="text-center max-w-3xl mx-auto mb-16">
+            <span class="text-xs font-bold uppercase tracking-widest text-brand-blue">Onde Estamos</span>
+            <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white mt-2">
+              Sede & Contato
+            </h2>
+            <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg">
+              Quer levar o Integra+ para a sua empresa ou conversar sobre nosso projeto de extensão? Entre em contato conosco.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+            
+            <!-- Card de Localização / Sede -->
+            <div class="lg:col-span-5 bg-brand-light dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-xl bg-brand-blue/10 text-brand-blue text-xs font-bold">
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                  <span>Base Institucional</span>
+                </div>
+
+                <h3 class="font-display text-2xl font-bold text-brand-navy dark:text-white">
+                  IFSP — Instituto Federal de São Paulo
+                </h3>
+                <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  Núcleo de Projetos de Extensão & Inovação Educacional — Guarulhos / Região Metropolitana de São Paulo, SP.
+                </p>
+
+                <!-- Mapa Visual Estilizado -->
+                <div class="rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800/80 p-5 relative">
+                  <div class="flex items-center justify-between">
+                    <div class="space-y-1">
+                      <p class="text-xs font-bold uppercase tracking-wider text-brand-teal">Ponto de Encontro</p>
+                      <p class="font-display font-bold text-brand-navy dark:text-white text-sm">Campus Guarulhos • SP</p>
+                      <p class="text-xs text-slate-500 dark:text-slate-400">Av. Salgado Filho, 3501 — Vila Rio de Janeiro</p>
+                    </div>
+                    <div class="w-12 h-12 rounded-2xl bg-brand-purple/15 text-brand-purple flex items-center justify-center shrink-0">
+                      <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/></svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Canais Diretos -->
+              <div class="space-y-3 pt-4 border-t border-slate-200/70 dark:border-slate-800 text-sm">
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                  <span class="w-9 h-9 rounded-xl bg-brand-blue/10 text-brand-blue flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs text-slate-400">E-mail Oficial</p>
+                    <p class="font-semibold">contato@integramais.edu.br</p>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 text-slate-700 dark:text-slate-300">
+                  <span class="w-9 h-9 rounded-xl bg-brand-teal/10 text-brand-teal flex items-center justify-center shrink-0">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  </span>
+                  <div>
+                    <p class="text-xs text-slate-400">Atendimento</p>
+                    <p class="font-semibold">Segunda a Sexta, das 09h às 18h</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Formulário de Contato -->
+            <div class="lg:col-span-7 bg-brand-light dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8">
+              <h3 class="font-display text-2xl font-bold text-brand-navy dark:text-white mb-2">Envie uma Mensagem</h3>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">Dúvidas, parcerias corporativas ou sugestões sobre o projeto de extensão.</p>
+
+              <form id="contact-section-form" onsubmit="handleContactSubmit(event)" class="space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">Nome Completo</label>
+                    <input type="text" required placeholder="Seu nome" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">E-mail</label>
+                    <input type="email" required placeholder="voce@empresa.com.br" class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
+                  </div>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">Assunto</label>
+                  <select class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none">
+                    <option>Implantar trilhas de treinamento na minha empresa</option>
+                    <option>Parceria em Ações de Extensão (IFSP)</option>
+                    <option>Dúvidas gerais sobre o Integra+</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">Mensagem</label>
+                  <textarea rows="4" required placeholder="Conte-nos como podemos ajudar..." class="w-full px-4 py-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none"></textarea>
+                </div>
+
+                <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+                  <span id="contact-feedback" class="text-sm font-semibold text-brand-teal hidden">Mensagem enviada com sucesso!</span>
+                  <button type="submit" class="px-7 py-3.5 rounded-2xl bg-brand-navy dark:bg-brand-purple hover:opacity-95 text-white font-semibold text-sm shadow-md transition-all cursor-pointer ml-auto">
+                    Enviar Mensagem
+                  </button>
+                </div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- VIEW 2: PÁGINA DEDICADA DO INTEGRANTE (CARD AUMENTADO)                -->
+    <!-- ===================================================================== -->
+    <section id="member-detail-page" class="hidden py-12 md:py-20 min-h-[85vh] animate-view">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        
+        <!-- Barra Superior de Navegação da Página do Integrante -->
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-8">
+          <button onclick="closeMemberPage()" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded-2xl bg-white dark:bg-brand-cardDark border border-slate-200 dark:border-slate-700 text-brand-navy dark:text-white font-semibold text-sm hover:border-brand-blue transition-all shadow-sm cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"/></svg>
+            <span>Voltar para a Equipe</span>
+          </button>
+
+          <!-- Seletor Rápido entre os 5 Integrantes -->
+          <div id="member-switcher" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+
+        <!-- Card Aumentado do Integrante -->
+        <div id="member-enlarged-card" class="bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/90 dark:border-slate-800 shadow-2xl overflow-hidden">
+          <!-- Renderizado dinamicamente via JavaScript -->
+        </div>
+
+      </div>
+    </section>
+
   </main>
 
-  <footer>
-    &copy; <span id="year">2026</span> Integra+. Todos os direitos reservados.
+  <!-- Rodapé -->
+  <footer class="bg-white dark:bg-brand-dark border-t border-slate-200 dark:border-slate-800 pt-14 pb-10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100 dark:border-slate-800">
+        
+        <div class="md:col-span-2 space-y-4">
+          <a href="#inicio" onclick="navigateTo('inicio', event)" class="inline-block">
+            <svg class="h-12 w-auto" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Logo Integra+ Rodapé">
+              <path class="fill-[#131B36] dark:fill-white" d="M74 14C66 14 61 20 59 31L51 73C49 82 44 86 38 86C33 86 30 83 30 79C30 75.5 32.5 73 36 73C39 73 41.5 75 42 78C44 77 45.5 74 46.5 69L54.5 27C56.5 16 63 8 73 8C79 8 83 11.5 83 16C83 19.5 80.5 22 77 22C74 22 71.5 20 71 17C72 15.5 73 14.5 74 14Z"/>
+              <path d="M68 35C68 32.5 70.5 31 72.8 32.2L82 37C83.5 37.8 84.5 39.3 84.5 41V74C84.5 75.7 83.5 77.2 82 78L72.8 82.8C70.5 84 68 82.5 68 80V35Z" fill="#1D72F3"/>
+              <path d="M91 25C91 22.5 93.5 21 95.8 22.2L105 27C106.5 27.8 107.5 29.3 107.5 31V74C107.5 75.7 106.5 77.2 105 78L95.8 82.8C93.5 84 91 82.5 91 80V25Z" fill="#0FA39C"/>
+              <path d="M114 35C114 32.5 116.5 31 118.8 32.2L128 37C129.5 37.8 130.5 39.3 130.5 41V74C130.5 75.7 129.5 77.2 128 78L118.8 82.8C116.5 84 114 82.5 114 80V35Z" fill="#6E38F7"/>
+              <text x="16" y="112" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8" class="fill-[#131B36] dark:fill-white">Integra<tspan fill="#6E38F7">+</tspan></text>
+            </svg>
+          </a>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            Plataforma corporativa de trilhas de conhecimento criada em outubro de 2026 a partir de um projeto de extensão no IFSP. Conectando estudantes, colaboradores e treinadores com leveza e eficiência.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-brand-navy dark:text-white mb-4">Navegação</h4>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="#inicio" onclick="navigateTo('inicio', event)" class="hover:text-brand-blue transition-colors">Início</a></li>
+            <li><a href="#quem-somos" onclick="navigateTo('quem-somos', event)" class="hover:text-brand-teal transition-colors">Quem Somos</a></li>
+            <li><a href="#equipe" onclick="navigateTo('equipe', event)" class="hover:text-brand-purple transition-colors">Equipe</a></li>
+            <li><a href="#extensao" onclick="navigateTo('extensao', event)" class="hover:text-brand-blue transition-colors">Ações de Extensão</a></li>
+            <li><a href="#contato" onclick="navigateTo('contato', event)" class="hover:text-brand-teal transition-colors">Sede & Contato</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-display font-bold text-brand-navy dark:text-white mb-4">Criadores (IFSP)</h4>
+          <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400">
+            <li><button onclick="openMemberPage(0)" class="hover:text-brand-blue transition-colors cursor-pointer">Carlos Alexandre</button></li>
+            <li><button onclick="openMemberPage(1)" class="hover:text-brand-teal transition-colors cursor-pointer">Fernando</button></li>
+            <li><button onclick="openMemberPage(2)" class="hover:text-brand-purple transition-colors cursor-pointer">Isaac Menezes</button></li>
+            <li><button onclick="openMemberPage(3)" class="hover:text-brand-blue transition-colors cursor-pointer">Larissa Costa</button></li>
+            <li><button onclick="openMemberPage(4)" class="hover:text-brand-purple transition-colors cursor-pointer">Maria Clara Lopes Mendes</button></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 Integra+. Todos os direitos reservados.</p>
+        <p>Projeto de Extensão • Instituto Federal de São Paulo (IFSP)</p>
+      </div>
+    </div>
   </footer>
 
+  <!-- Modal para Adicionar Nova Ação de Extensão -->
+  <div id="extension-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-brand-cardDark rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
+      <button onclick="closeExtensionModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-brand-navy dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <span class="text-xs font-bold uppercase tracking-wider text-brand-teal">Extensão IFSP</span>
+      <h3 class="font-display text-2xl font-extrabold text-brand-navy dark:text-white mt-1 mb-4">Adicionar Ação de Extensão</h3>
+      
+      <form onsubmit="addExtensionAction(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">Título da Ação / Oficina</label>
+          <input id="ext-title" type="text" required placeholder="Ex: Oficina de Capacitação Digital" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">Data / Período</label>
+          <input id="ext-date" type="text" required placeholder="Ex: Novembro de 2026" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold uppercase tracking-wider text-brand-navy dark:text-slate-300 mb-1.5">Descrição</label>
+          <textarea id="ext-desc" rows="3" required placeholder="Descreva os objetivos e o público atendido..." class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm outline-none"></textarea>
+        </div>
+        <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-teal hover:bg-teal-600 text-white font-semibold shadow-md transition-all cursor-pointer">
+          Publicar no Mural de Extensão
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Interativo de Solicitação de Demo -->
+  <div id="demo-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-brand-dark/60 backdrop-blur-sm">
+    <div class="bg-white dark:bg-brand-cardDark rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-slate-100 dark:border-slate-800 relative">
+      <button onclick="closeDemoModal()" class="absolute top-5 right-5 p-2 rounded-xl text-slate-400 hover:text-brand-navy dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer" aria-label="Fechar formulário">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div id="demo-form-wrapper">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-blue/10 text-brand-blue text-xs font-bold mb-3">
+          <span>Integra+ Empresas</span>
+        </div>
+        <h3 class="font-display text-2xl font-extrabold text-brand-navy dark:text-white">Conheça a plataforma na prática</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300 mt-1 mb-6">Preencha os dados abaixo para testar a criação de trilhas de conhecimento.</p>
+
+        <form id="demo-form" class="space-y-4">
+          <div>
+            <label class="block text-xs font-bold text-brand-navy dark:text-slate-300 uppercase tracking-wider mb-1.5">Seu Nome</label>
+            <input type="text" required placeholder="Ex: Ana Silva" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-brand-blue outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-navy dark:text-slate-300 uppercase tracking-wider mb-1.5">E-mail Corporativo</label>
+            <input type="email" required placeholder="ana@suaempresa.com.br" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-brand-blue outline-none text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-navy dark:text-slate-300 uppercase tracking-wider mb-1.5">Empresa</label>
+            <input type="text" required placeholder="Nome da organização" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-brand-blue outline-none text-sm" />
+          </div>
+          <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-blue hover:bg-blue-700 text-white font-semibold shadow-md transition-all cursor-pointer">
+            Solicitar Acesso Guiado
+          </button>
+        </form>
+      </div>
+
+      <div id="demo-success-wrapper" class="hidden text-center py-6 space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-brand-teal/15 text-brand-teal flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h3 class="font-display text-2xl font-extrabold text-brand-navy dark:text-white">Solicitação Enviada!</h3>
+        <p class="text-sm text-slate-600 dark:text-slate-300">
+          Obrigado pelo interesse no <strong class="text-brand-navy dark:text-white">Integra+</strong>. Nossa equipe entrará em contato em breve para apresentar suas trilhas personalizadas.
+        </p>
+        <button onclick="closeDemoModal()" class="px-6 py-2.5 rounded-xl bg-brand-navy dark:bg-brand-blue text-white text-sm font-semibold cursor-pointer">
+          Voltar ao Site
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts de Interatividade -->
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // ==========================================
+    // 1. TEMA CLARO / ESCURO (DARK MODE)
+    // ==========================================
+    function initTheme() {
+      const savedTheme = localStorage.getItem('integra_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+        document.documentElement.classList.add('dark');
+      } else {
+        document.documentElement.classList.remove('dark');
+      }
+    }
 
-    // Efeito de tinta com inércia: um "pincel" acompanha o ponteiro e, quando ele para,
-    // continua deslizando na mesma direção, freando aos poucos (atrito).
-    (() => {
-      if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('integra_theme', isDark ? 'dark' : 'light');
+    }
 
-      const canvas = document.getElementById("ink");
-      const ctx = canvas.getContext("2d");
-      const colors = [[47, 123, 245], [31, 160, 140], [123, 77, 240]]; // azul, verde-azulado, roxo
+    initTheme();
 
-      // Ajustes do efeito
-      const FADE = 0.03;           // quanto a mancha some por quadro (maior = some mais rápido)
-      const BRUSH_FRICTION = 0.93; // atrito do pincel depois que o mouse para (maior = desliza mais)
-      const BLOB_FRICTION = 0.95;  // atrito de cada mancha
-      const INHERIT = 0.45;        // quanto do impulso do pincel cada mancha herda
-      const MIN_SPEED = 0.15;      // abaixo disso (px/quadro) o pincel para de soltar tinta
+    // ==========================================
+    // 2. DADOS DAS TRILHAS INTERATIVAS (HERO)
+    // ==========================================
+    const tracksData = {
+      onboarding: {
+        title: "Trilha: Integração & Cultura",
+        modules: [
+          { id: 1, title: "Boas-vindas e Valores da Empresa", duration: "10 min", color: "blue", done: true },
+          { id: 2, title: "Ferramentas e Fluxos do Dia a Dia", duration: "15 min", color: "teal", done: true },
+          { id: 3, title: "Desafio Prático com o Treinador", duration: "20 min", color: "purple", done: false }
+        ]
+      },
+      lideranca: {
+        title: "Trilha: Liderança Ágil & Feedback",
+        modules: [
+          { id: 1, title: "Comunicação Não-Violenta na Prática", duration: "12 min", color: "blue", done: true },
+          { id: 2, title: "Conduzindo 1:1s Produtivos", duration: "18 min", color: "teal", done: false },
+          { id: 3, title: "Plano de Desenvolvimento Individual", duration: "25 min", color: "purple", done: false }
+        ]
+      },
+      tech: {
+        title: "Trilha: Segurança & Proteção de Dados",
+        modules: [
+          { id: 1, title: "Fundamentos da LGPD no Trabalho", duration: "10 min", color: "blue", done: true },
+          { id: 2, title: "Boas Práticas de Senhas e Acessos", duration: "12 min", color: "teal", done: true },
+          { id: 3, title: "Simulação de Prevenção a Phishing", duration: "15 min", color: "purple", done: true }
+        ]
+      }
+    };
 
-      const blobs = [];
-      // strength: intensidade da tinta solta pelo pincel (1 com o mouse em movimento,
-      // cai junto com a velocidade enquanto ele desliza sozinho, até sumir sem corte)
-      const brush = { x: 0, y: 0, vx: 0, vy: 0, active: false, strength: 1, coastV0: 0 };
-      let lastMove = null, travelled = 0, running = false, movedThisFrame = false;
+    let currentTrackKey = 'onboarding';
 
-      function resize() {
-        const dpr = Math.min(window.devicePixelRatio || 1, 2);
-        canvas.width = innerWidth * dpr;
-        canvas.height = innerHeight * dpr;
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    function renderTrack() {
+      const track = tracksData[currentTrackKey];
+      const container = document.getElementById('modules-container');
+      const titleEl = container.parentElement.querySelector('h2');
+      titleEl.textContent = track.title;
+
+      document.querySelectorAll('.track-tab').forEach(btn => {
+        btn.classList.remove('bg-brand-navy', 'text-white');
+        btn.classList.add('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      });
+      const activeTab = document.getElementById(`tab-${currentTrackKey}`);
+      activeTab.classList.remove('bg-slate-100', 'dark:bg-slate-800', 'text-slate-600', 'dark:text-slate-300');
+      activeTab.classList.add('bg-brand-navy', 'text-white');
+
+      const completedCount = track.modules.filter(m => m.done).length;
+      const percentage = Math.round((completedCount / track.modules.length) * 100);
+      document.getElementById('track-progress-text').textContent = `${percentage}%`;
+      document.getElementById('track-progress-bar').style.width = `${percentage}%`;
+
+      container.innerHTML = track.modules.map((mod, idx) => {
+        const badgeColors = {
+          blue: 'bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue',
+          teal: 'bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal',
+          purple: 'bg-brand-purple/10 dark:bg-brand-purple/20 text-brand-purple'
+        };
+        return `
+          <div onclick="toggleModule(${idx})" class="flex items-center justify-between p-4 rounded-2xl border ${mod.done ? 'bg-slate-50/90 dark:bg-slate-800/60 border-brand-teal/40' : 'bg-white dark:bg-slate-900/50 border-slate-200 dark:border-slate-700 hover:border-brand-blue/50'} transition-all cursor-pointer select-none">
+            <div class="flex items-center gap-3.5">
+              <div class="w-7 h-7 rounded-xl flex items-center justify-center transition-colors ${mod.done ? 'bg-brand-teal text-white' : 'border-2 border-slate-300 dark:border-slate-600 text-transparent'}">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div>
+                <p class="text-sm font-bold ${mod.done ? 'text-slate-500 dark:text-slate-400 line-through' : 'text-brand-navy dark:text-white'}">${mod.title}</p>
+                <span class="inline-block mt-1 px-2 py-0.5 rounded-md text-[11px] font-semibold ${badgeColors[mod.color]}">Módulo 0${mod.id} • ${mod.duration}</span>
+              </div>
+            </div>
+            <span class="text-xs font-semibold ${mod.done ? 'text-brand-teal' : 'text-slate-400'}">
+              ${mod.done ? 'Concluído' : 'Iniciar'}
+            </span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectTrack(key) {
+      currentTrackKey = key;
+      renderTrack();
+    }
+
+    function toggleModule(index) {
+      tracksData[currentTrackKey].modules[index].done = !tracksData[currentTrackKey].modules[index].done;
+      renderTrack();
+    }
+
+    // ==========================================
+    // 3. UPLOAD / PREVIEW DA FOTO DO GRUPO
+    // ==========================================
+    function handleGroupPhotoUpload(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const preview = document.getElementById('group-photo-preview');
+        const placeholder = document.getElementById('group-photo-placeholder');
+        const frame = document.getElementById('group-photo-frame');
+        preview.src = e.target.result;
+        preview.classList.remove('hidden');
+        placeholder.classList.add('hidden');
+        frame.classList.remove('border-dashed');
+        frame.classList.add('border-solid', 'border-brand-teal');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // ==========================================
+    // 4. DADOS DOS 5 CRIADORES & PÁGINA DEDICADA
+    // ==========================================
+    const teamMembers = [
+      {
+        slug: "carlos-alexandre",
+        name: "Carlos Alexandre",
+        initials: "images/carlosAlexandre.jpg",
+        role: "Co-fundador & Estratégia",
+        institution: "Estudante • IFSP (Projeto de Extensão)",
+        bgGradient: "from-brand-blue to-blue-600",
+        badgeBg: "bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue",
+        shortBio: "Focado na visão de negócio e na conexão entre empresas e treinadores.",
+        fullBio: "Estudante do Instituto Federal de São Paulo (IFSP) apaixonado por inovação educacional e gestão de projetos. Durante a disciplina de extensão, identificou como as empresas precisam de jornadas estruturadas para integrar novos talentos com rapidez e clareza.",
+        personaQuote: "“Acreditamos que capacitar pessoas não precisa ser pesado; quando o caminho é claro, o crescimento é natural.”",
+        skills: ["Estratégia", "Pesquisa de Campo", "Gestão Ágil", "Visão de Negócio"],
+        highlights: [
+          "Liderou o levantamento de requisitos com empresas e treinadores.",
+          "Estruturou o modelo de trilhas corporativas do Integra+ em outubro de 2026.",
+          "Atua na articulação entre demandas reais de mercado e soluções acadêmicas."
+        ]
+      },
+      {
+        slug: "fernando",
+        name: "Fernando",
+        initials: "images/fernandoPinto.jpg",
+        role: "Co-fundador & Tecnologia",
+        institution: "Estudante • IFSP (Projeto de Extensão)",
+        bgGradient: "from-brand-teal to-teal-600",
+        badgeBg: "bg-brand-teal/10 dark:bg-brand-teal/20 text-brand-teal",
+        shortBio: "Arquiteto da experiência digital leve, rápida e acessível da plataforma.",
+        fullBio: "Entusiasta de desenvolvimento web e arquitetura de software no IFSP. No Integra+, lidera as decisões técnicas para garantir que a plataforma seja leve, responsiva e intuitiva tanto para quem cria os treinamentos quanto para quem estuda.",
+        personaQuote: "“A tecnologia no Integra+ existe para aproximar quem ensina de quem aprende, sem atritos.”",
+        skills: ["Arquitetura Web", "Desenvolvimento", "Performance", "Acessibilidade"],
+        highlights: [
+          "Responsável pela estrutura técnica e interatividade das trilhas.",
+          "Foco em performance e compatibilidade multiplataforma (desktop e mobile).",
+          "Implementou os fluxos dinâmicos de acompanhamento de progresso."
+        ]
+      },
+      {
+        slug: "isaac-menezes",
+        name: "Isaac Menezes",
+        initials: "images/isaacMenezes.jpg",
+        role: "Co-fundador & Produto",
+        institution: "Estudante • IFSP (Projeto de Extensão)",
+        bgGradient: "from-brand-purple to-purple-700",
+        badgeBg: "bg-brand-purple/10 dark:bg-brand-purple/20 text-brand-purple",
+        shortBio: "Especialista em transformar jornadas complexas em etapas instigantes.",
+        fullBio: "Estudante do IFSP dedicado à experiência do produto e metodologias ativas de aprendizagem. Trabalhou na concepção das mecânicas de engajamento do Integra+ para tornar cada etapa de treinamento verdadeiramente proveitosa.",
+        personaQuote: "“Cada módulo concluído deve gerar sensação real de evolução e curiosidade para o próximo passo.”",
+        skills: ["Gestão de Produto", "Gamificação", "Aprendizagem Ativa", "Métricas"],
+        highlights: [
+          "Idealizou a estrutura modular de etapas e desafios rápidos.",
+          "Definiu os indicadores visuais de evolução entre estudantes e treinadores.",
+          "Conduziu testes de usabilidade com grupos piloto."
+        ]
+      },
+      {
+        slug: "larissa-costa",
+        name: "Larissa Costa",
+        initials: "images/larissaCosta.jpg",
+        role: "Co-fundadora & Pesquisa UX",
+        institution: "Estudante • IFSP (Projeto de Extensão)",
+        bgGradient: "from-brand-blue to-brand-teal",
+        badgeBg: "bg-brand-blue/10 dark:bg-brand-blue/20 text-brand-blue",
+        shortBio: "Dedicada à escuta ativa de estudantes e treinadores na pesquisa de campo.",
+        fullBio: "Pesquisadora e estudante do IFSP com foco em experiência do usuário e impacto social da extensão universitária. Conduziu as conversas e entrevistas de field que revelaram as principais dores de treinadores e aprendizes.",
+        personaQuote: "“Ouvir quem está na ponta foi essencial para construir uma ponte verdadeira entre teoria e prática.”",
+        skills: ["UX Research", "Extensão IFSP", "Entrevistas", "Metodologia"],
+        highlights: [
+          "Coordenou a pesquisa de campo e o mapeamento de personas.",
+          "Sistematizou os feedbacks do grupo para definir o propósito do Integra+.",
+          "Documenta as ações de extensão e o impacto educacional do projeto."
+        ]
+      },
+      {
+        slug: "maria-clara-lopes-mendes",
+        name: "Maria Clara Lopes Mendes",
+        initials: "images/mariaMendes.jpeg",
+        role: "Co-fundadora & Design",
+        institution: "Estudante • IFSP (Projeto de Extensão)",
+        bgGradient: "from-brand-teal to-brand-purple",
+        badgeBg: "bg-brand-purple/10 dark:bg-brand-purple/20 text-brand-purple",
+        shortBio: "Scrum master, líder do grupo.",
+        fullBio: " Sou estudante de Análise e Desenvolvimento de Sistemas e possuo grande interesse em redes, segurança e UI. Gosto de trabalhar com design, planejamento, estrutura e interface de uma aplicação. No projeto da startup, atuo na liderança da equipe, organização de prazos e delegação de tarefas.",
+        personaQuote: "“Uma boa equipe é aquela que se fortalece unida e aprende com seus erros.”",
+        skills: ["UI/UX Design", "Identidade Visual", "Design System", "Comunicação"],
+        highlights: [
+          "Liderança e organização da equipe.",
+          "Delegação das tarefas entre os integrantes.",
+          "Elaboração do cronograma e acompanhamento dos prazos."
+        ]
+      }
+    ];
+
+    function renderTeam() {
+      const grid = document.getElementById('team-grid');
+      grid.innerHTML = teamMembers.map((member, index) => `
+        <div onclick="openMemberPage(${index})" class="group bg-brand-light dark:bg-brand-cardDark hover:bg-white dark:hover:bg-slate-800/90 rounded-3xl border border-slate-200/90 dark:border-slate-800 hover:border-brand-purple/50 p-6 flex flex-col justify-between transition-all duration-300 hover:shadow-xl hover:-translate-y-1.5 cursor-pointer">
+          <div>
+            <div class="flex items-center justify-between mb-5">
+              <div class="w-16 h-16 rounded-2xl bg-gradient-to-br ${member.bgGradient} text-white font-display font-extrabold text-xl flex items-center justify-center shadow-md group-hover:scale-105 transition-transform">
+                <img src="${member.initials}" alt="${member.name}" class="w-full h-full object-cover object-[center_20%] rounded-2xl">
+              </div>
+              <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-400">
+                IFSP
+              </span>
+            </div>
+
+            <h3 class="font-display text-lg font-extrabold text-brand-navy dark:text-white group-hover:text-brand-blue transition-colors">
+              ${member.name}
+            </h3>
+            <p class="inline-block mt-1 px-2.5 py-0.5 rounded-md text-xs font-semibold ${member.badgeBg}">
+              ${member.role}
+            </p>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">
+              ${member.shortBio}
+            </p>
+          </div>
+
+          <div class="mt-6 pt-4 border-t border-slate-200/70 dark:border-slate-800 flex items-center justify-between text-xs font-bold text-brand-navy dark:text-slate-200 group-hover:text-brand-purple transition-colors">
+            <span>Abrir Página da Persona</span>
+            <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // Abre a página dedicada do integrante (Card Aumentado)
+    function openMemberPage(index) {
+      const m = teamMembers[index];
+      const homeWrapper = document.getElementById('home-views-wrapper');
+      const detailPage = document.getElementById('member-detail-page');
+      const enlargedCard = document.getElementById('member-enlarged-card');
+      const switcher = document.getElementById('member-switcher');
+
+      // Atualiza barra rápida de troca de integrantes
+      switcher.innerHTML = teamMembers.map((item, idx) => `
+        <button onclick="openMemberPage(${idx})" class="px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${idx === index ? 'bg-brand-purple text-white shadow-sm' : 'bg-white dark:bg-brand-cardDark text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-brand-purple'}">
+          ${item.name.split(' ')[0]}
+        </button>
+      `).join('');
+
+      // Renderiza o Card Aumentado
+      enlargedCard.innerHTML = `
+        <!-- Faixa Superior Colorida -->
+        <div class="h-32 sm:h-40 bg-gradient-to-r ${m.bgGradient} relative p-6 sm:p-8 flex items-end">
+          <div class="absolute top-5 right-6 px-3.5 py-1.5 rounded-full bg-white/20 backdrop-blur-md text-white text-xs font-bold">
+            Co-fundador(a) • Integra+
+          </div>
+        </div>
+
+        <div class="px-6 sm:px-10 pb-10">
+          <!-- Avatar Grande Sobreposto -->
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 -mt-14 mb-8">
+            <div class="flex flex-col sm:flex-row sm:items-end gap-5">
+              <div class="w-28 h-28 rounded-3xl bg-gradient-to-br ${m.bgGradient} p-1 dark:bg-brand-cardDark dark:border-brand-cardDark text-white font-display font-extrabold text-4xl flex items-center justify-center shadow-xl shrink-0">
+                <img src="${m.initials}" alt="${m.name}" class="w-full h-full object-cover object-[center_20%] rounded-3xl">
+              </div>
+              <div class="pt-2 sm:pt-28">
+                <h1 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white">${m.name}</h1>
+                <div class="flex flex-wrap items-center gap-2 mt-1.5">
+                  <span class="px-3 py-1 rounded-lg text-xs font-bold ${m.badgeBg}">${m.role}</span>
+                  <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">• ${m.institution}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Citação da Persona -->
+          <blockquote class="p-5 sm:p-6 rounded-2xl bg-brand-light dark:bg-slate-900/70 border-l-4 border-brand-purple text-base sm:text-lg italic font-medium text-brand-navy dark:text-slate-100 mb-8">
+            ${m.personaQuote}
+          </blockquote>
+
+          <!-- Grid Detalhado -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            <div class="lg:col-span-7 space-y-6">
+              <div>
+                <h2 class="font-display text-lg font-bold text-brand-navy dark:text-white mb-2">Sobre & Trajetória no Projeto</h2>
+                <p class="text-slate-600 dark:text-slate-300 text-base leading-relaxed">
+                  ${m.fullBio}
+                </p>
+              </div>
+
+              <div>
+                <h2 class="font-display text-lg font-bold text-brand-navy dark:text-white mb-3">Principais Contribuições</h2>
+                <ul class="space-y-2.5">
+                  ${m.highlights.map(item => `
+                    <li class="flex items-start gap-3 text-sm sm:text-base text-slate-600 dark:text-slate-300">
+                      <span class="w-5 h-5 rounded-full bg-brand-teal/15 text-brand-teal flex items-center justify-center shrink-0 mt-0.5">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+                      </span>
+                      <span>${item}</span>
+                    </li>
+                  `).join('')}
+                </ul>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 space-y-6">
+              <div class="p-6 rounded-2xl bg-brand-light dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800">
+                <h3 class="font-display text-sm font-bold uppercase tracking-wider text-brand-navy dark:text-white mb-4">Competências & Frentes</h3>
+                <div class="flex flex-wrap gap-2">
+                  ${m.skills.map(skill => `
+                    <span class="px-3.5 py-1.5 rounded-xl text-xs font-bold ${m.badgeBg}">
+                      ${skill}
+                    </span>
+                  `).join('')}
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-slate-200/70 dark:border-slate-800 space-y-2 text-xs text-slate-500 dark:text-slate-400">
+                  <p><strong class="text-brand-navy dark:text-slate-200">Projeto:</strong> Integra+ (Outubro de 2026)</p>
+                  <p><strong class="text-brand-navy dark:text-slate-200">Origem:</strong> Matéria de Extensão — IFSP</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+
+      homeWrapper.classList.add('hidden');
+      detailPage.classList.remove('hidden');
+      window.location.hash = `equipe/${m.slug}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMemberPage() {
+      const homeWrapper = document.getElementById('home-views-wrapper');
+      const detailPage = document.getElementById('member-detail-page');
+      detailPage.classList.add('hidden');
+      homeWrapper.classList.remove('hidden');
+      history.replaceState(null, '', '#equipe');
+      const equipeSection = document.getElementById('equipe');
+      if (equipeSection) {
+        equipeSection.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    // Navegação Unificada pelo Menu
+    function navigateTo(sectionId, event) {
+      if (event) event.preventDefault();
+      const homeWrapper = document.getElementById('home-views-wrapper');
+      const detailPage = document.getElementById('member-detail-page');
+
+      // Fecha menu mobile se aberto
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('menu-icon-open').classList.remove('hidden');
+      document.getElementById('menu-icon-close').classList.add('hidden');
+
+      // Garante que a view principal esteja visível
+      if (homeWrapper.classList.contains('hidden')) {
+        detailPage.classList.add('hidden');
+        homeWrapper.classList.remove('hidden');
       }
 
-      // Cor contínua ao longo do caminho percorrido: azul → verde → roxo → azul…
-      function colorAt(t) {
-        const n = colors.length, i = Math.floor(t) % n, f = t - Math.floor(t);
-        const a = colors[i], b = colors[(i + 1) % n];
-        return a.map((v, k) => Math.round(v + (b[k] - v) * f));
+      const target = document.getElementById(sectionId);
+      if (target) {
+        history.replaceState(null, '', `#${sectionId}`);
+        target.scrollIntoView({ behavior: 'smooth' });
       }
+    }
 
-      function start() {
-        if (!running) { running = true; requestAnimationFrame(frame); }
+    // ==========================================
+    // 5. AÇÕES DE EXTENSÃO (MURAL EXPANSÍVEL)
+    // ==========================================
+    const extensionActions = [
+      {
+        title: "Pesquisa de Campo & Diagnóstico",
+        date: "Setembro / Outubro 2026",
+        status: "Concluída",
+        color: "blue",
+        desc: "Entrevistas e levantamento de necessidades junto a estudantes e treinadores para mapear gargalos na capacitação prática."
+      },
+      {
+        title: "Oficina Piloto: Trilhas Interativas",
+        date: "Espaço Reservado • Em Breve",
+        status: "Planejada",
+        color: "teal",
+        desc: "Espaço preparado para documentar nossa primeira oficina prática de criação de trilhas de conhecimento com participantes convidados."
+      },
+      {
+        title: "Integração Comunidade & Empresas",
+        date: "Espaço Reservado • Em Breve",
+        status: "Próxima Etapa",
+        color: "purple",
+        desc: "Área destinada ao registro fotográfico e resultados das futuras ações de extensão promovidas pelo grupo do IFSP."
       }
+    ];
 
-      function spawn(x, y, size, vx, vy, jitter, strength = 1) {
-        blobs.push({
-          x, y,
-          a: strength,
-          r: size * (0.5 + 0.5 * strength) * (0.7 + Math.random() * 0.6),
-          vx: vx + (Math.random() - 0.5) * jitter,
-          vy: vy + (Math.random() - 0.5) * jitter,
-          life: 1,
-          decay: FADE * (0.8 + Math.random() * 0.4),
-          c: colorAt(travelled / 400),
-        });
-        if (blobs.length > 300) blobs.shift();
-        start();
+    function renderExtensions() {
+      const grid = document.getElementById('extension-grid');
+      const badgeStyles = {
+        blue: 'bg-brand-blue/10 text-brand-blue',
+        teal: 'bg-brand-teal/10 text-brand-teal',
+        purple: 'bg-brand-purple/10 text-brand-purple'
+      };
+      grid.innerHTML = extensionActions.map(item => `
+        <div class="bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-7 flex flex-col justify-between shadow-sm hover:shadow-md transition-all">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <span class="px-3 py-1 rounded-xl text-xs font-bold ${badgeStyles[item.color] || badgeStyles.teal}">
+                ${item.status}
+              </span>
+              <span class="text-xs font-medium text-slate-400">${item.date}</span>
+            </div>
+            <h3 class="font-display text-xl font-bold text-brand-navy dark:text-white mb-2">${item.title}</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${item.desc}</p>
+          </div>
+          <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center gap-2 text-xs font-semibold text-slate-400">
+            <span class="w-2 h-2 rounded-full bg-brand-teal"></span>
+            <span>Projeto de Extensão • IFSP</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function openExtensionModal() {
+      const modal = document.getElementById('extension-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeExtensionModal() {
+      const modal = document.getElementById('extension-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function addExtensionAction(event) {
+      event.preventDefault();
+      const title = document.getElementById('ext-title').value;
+      const date = document.getElementById('ext-date').value;
+      const desc = document.getElementById('ext-desc').value;
+
+      extensionActions.unshift({
+        title,
+        date,
+        status: "Nova Ação",
+        color: "purple",
+        desc
+      });
+
+      renderExtensions();
+      event.target.reset();
+      closeExtensionModal();
+    }
+
+    // ==========================================
+    // 6. FORMULÁRIOS E CONTROLES DE INTERFACE
+    // ==========================================
+    function handleContactSubmit(event) {
+      event.preventDefault();
+      const feedback = document.getElementById('contact-feedback');
+      feedback.classList.remove('hidden');
+      event.target.reset();
+      setTimeout(() => feedback.classList.add('hidden'), 5000);
+    }
+
+    function openDemoModal() {
+      document.getElementById('demo-form-wrapper').classList.remove('hidden');
+      document.getElementById('demo-success-wrapper').classList.add('hidden');
+      const modal = document.getElementById('demo-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeDemoModal() {
+      const modal = document.getElementById('demo-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    window.addEventListener('click', (e) => {
+      const demoModal = document.getElementById('demo-modal');
+      const extModal = document.getElementById('extension-modal');
+      if (e.target === demoModal) closeDemoModal();
+      if (e.target === extModal) closeExtensionModal();
+    });
+
+    document.getElementById('demo-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      document.getElementById('demo-form-wrapper').classList.add('hidden');
+      document.getElementById('demo-success-wrapper').classList.remove('hidden');
+      e.target.reset();
+    });
+
+    // Toggle Menu Mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    const iconOpen = document.getElementById('menu-icon-open');
+    const iconClose = document.getElementById('menu-icon-close');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.contains('hidden');
+      mobileMenu.classList.toggle('hidden');
+      iconOpen.classList.toggle('hidden', !isHidden);
+      iconClose.classList.toggle('hidden', isHidden);
+    });
+
+    // Verifica hash inicial caso recarregue na página de um integrante
+    function checkInitialHash() {
+      const hash = window.location.hash.replace('#', '');
+      if (hash.startsWith('equipe/')) {
+        const slug = hash.replace('equipe/', '');
+        const idx = teamMembers.findIndex(m => m.slug === slug);
+        if (idx !== -1) openMemberPage(idx);
       }
+    }
 
-      // Solta tinta ao longo de um segmento (sem buracos em movimentos rápidos)
-      function paint(x0, y0, x1, y1) {
-        const dx = x1 - x0, dy = y1 - y0, dist = Math.hypot(dx, dy);
-        travelled += dist;
-        const steps = Math.max(1, Math.min(Math.ceil(dist / 14), 12));
-        const size = 24 + Math.min(Math.hypot(brush.vx, brush.vy), 40) * 0.6;
-        for (let i = 1; i <= steps; i++) {
-          spawn(x0 + dx * i / steps, y0 + dy * i / steps, size,
-                brush.vx * INHERIT, brush.vy * INHERIT, 0.6, brush.strength);
-        }
-      }
-
-      function onMove(e) {
-        const now = performance.now();
-        const x = e.clientX, y = e.clientY;
-        if (lastMove && brush.active) {
-          // Velocidade normalizada para "px por quadro" (~60 fps) e suavizada
-          const dt = Math.max(now - lastMove, 1) / 16.67;
-          const vx = (x - brush.x) / dt, vy = (y - brush.y) / dt;
-          brush.vx = brush.vx * 0.5 + vx * 0.5;
-          brush.vy = brush.vy * 0.5 + vy * 0.5;
-          paint(brush.x, brush.y, x, y);
-        } else {
-          brush.vx = brush.vy = 0;
-          spawn(x, y, 28, 0, 0, 0.6);
-        }
-        brush.x = x; brush.y = y; brush.active = true;
-        lastMove = now;
-        brush.strength = 1; brush.coastV0 = 0;
-        movedThisFrame = true;
-      }
-
-      // Clique / toque: uma "gota" maior que se espalha
-      function onDown(e) {
-        travelled += 200;
-        for (let i = 0; i < 16; i++) spawn(e.clientX, e.clientY, 40 + Math.random() * 30, 0, 0, 6);
-      }
-
-      function frame() {
-        // Sem movimento novo do ponteiro neste quadro: o pincel segue pela inércia
-        if (!movedThisFrame && brush.active) {
-          if (!brush.coastV0) brush.coastV0 = Math.hypot(brush.vx, brush.vy) || 1;
-          brush.vx *= BRUSH_FRICTION;
-          brush.vy *= BRUSH_FRICTION;
-          // Intensidade proporcional à velocidade restante, com curva suave
-          const f = Math.min(Math.hypot(brush.vx, brush.vy) / brush.coastV0, 1);
-          brush.strength = f * f * (3 - 2 * f);
-          if (Math.hypot(brush.vx, brush.vy) > MIN_SPEED && brush.strength > 0.02) {
-            const x = brush.x + brush.vx, y = brush.y + brush.vy;
-            paint(brush.x, brush.y, x, y);
-            brush.x = x; brush.y = y;
-          }
-        }
-        movedThisFrame = false;
-
-        ctx.clearRect(0, 0, innerWidth, innerHeight);
-        for (let i = blobs.length - 1; i >= 0; i--) {
-          const b = blobs[i];
-          b.life -= b.decay;
-          if (b.life <= 0) { blobs.splice(i, 1); continue; }
-          b.x += b.vx; b.y += b.vy;
-          b.vx *= BLOB_FRICTION; b.vy *= BLOB_FRICTION;
-          b.r += 0.8; // a tinta se espalha enquanto some
-          const g = ctx.createRadialGradient(b.x, b.y, 0, b.x, b.y, b.r);
-          const [r, gr, bl] = b.c;
-          g.addColorStop(0, `rgba(${r},${gr},${bl},${0.6 * b.life * b.a})`);
-          g.addColorStop(1, `rgba(${r},${gr},${bl},0)`);
-          ctx.fillStyle = g;
-          ctx.beginPath();
-          ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
-          ctx.fill();
-        }
-
-        const coasting = brush.active && Math.hypot(brush.vx, brush.vy) > MIN_SPEED && brush.strength > 0.02;
-        if (blobs.length || coasting) requestAnimationFrame(frame);
-        else running = false;
-      }
-
-      resize();
-      addEventListener("resize", resize);
-      addEventListener("pointermove", onMove, { passive: true });
-      addEventListener("pointerdown", onDown, { passive: true });
-      // Ao sair da janela o pincel não "salta" até o ponto de reentrada
-      document.documentElement.addEventListener("pointerleave", () => { brush.active = false; lastMove = null; });
-    })();
+    // Inicialização
+    renderTrack();
+    renderTeam();
+    renderExtensions();
+    checkInitialHash();
   </script>
 </body>
 </html>
