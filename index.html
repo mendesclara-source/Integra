@@ -320,36 +320,17 @@
 
               <!-- Espaço Dedicado para a Foto do Grupo Reunido -->
               <div class="bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8 shadow-sm">
-                <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
-                  <div>
-                    <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">Registro da Equipe</span>
-                    <h4 class="font-display text-lg sm:text-xl font-bold text-brand-navy dark:text-white">Nosso Grupo Reunido • IFSP</h4>
-                  </div>
-                  <label for="group-photo-input" class="px-4 py-2 rounded-xl bg-brand-navy dark:bg-brand-blue hover:bg-brand-blue text-white text-xs font-semibold cursor-pointer transition-colors inline-flex items-center gap-2 shadow-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    <span>Adicionar Foto do Grupo</span>
-                  </label>
-                  <input id="group-photo-input" type="file" accept="image/*" class="hidden" onchange="handleGroupPhotoUpload(event)" />
+                <div class="mb-4">
+                  <span class="text-xs font-bold uppercase tracking-wider text-brand-purple">
+                    Registro da Equipe
+                  </span>
+                  <h4 class="font-display text-lg sm:text-xl font-bold text-brand-navy dark:text-white">
+                    Nosso Grupo Reunido • Feito com IA
+                  </h4>
                 </div>
-
-                <!-- Moldura da Foto (Exibe placeholder elegante ou a imagem carregada) -->
-                <div id="group-photo-frame" onclick="document.getElementById('group-photo-input').click()" class="relative group rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 hover:border-brand-teal dark:hover:border-brand-teal bg-brand-light dark:bg-slate-900/60 overflow-hidden aspect-[16/9] flex flex-col items-center justify-center text-center p-6 cursor-pointer transition-all">
-                  
-                  <!-- Placeholder Visual (visível até que a foto seja inserida) -->
-                  <div id="group-photo-placeholder" class="space-y-3 max-w-md">
-                    <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-blue/15 via-brand-teal/15 to-brand-purple/15 text-brand-teal flex items-center justify-center mx-auto group-hover:scale-105 transition-transform">
-                      <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
-                    </div>
-                    <p class="font-display font-bold text-brand-navy dark:text-white text-base">
-                      Espaço reservado para a foto oficial do grupo reunido
-                    </p>
-                    <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">
-                      Clique aqui ou no botão acima para selecionar e visualizar a foto dos fundadores (Carlos, Fernando, Isaac, Larissa e Maria Clara).
-                    </p>
-                  </div>
-
-                  <!-- Imagem Carregada -->
-                  <img id="group-photo-preview" src="" alt="Foto do grupo Integra+ reunido" class="hidden w-full h-full object-cover absolute inset-0" />
+                
+                <div id="group-photo-frame" class="relative rounded-2xl border-2 border-slate-300 dark:border-slate-700 bg-brand-light dark:bg-slate-900/60 overflow-hidden aspect-[16/9]">
+                  <img src="images/fotogrupo.jpeg" alt="Foto do grupo Integra+ reunido - feito com IA" class="w-full h-full object-cover"/>
                 </div>
               </div>
             </div>
