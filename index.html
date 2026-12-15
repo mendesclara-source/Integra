@@ -393,7 +393,7 @@
           <div class="max-w-3xl mb-14">
             <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white">Fale com a gente</h2>
             <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
-              Conte um pouco sobre a organização e o que vocês precisam. Respondemos pelo WhatsApp ou por e-mail.
+              Conte um pouco sobre a organização e o que vocês precisam. Respondemos por e-mail ou pelo WhatsApp.
             </p>
           </div>
 
@@ -427,39 +427,37 @@
 
             <div class="lg:col-span-7 bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8">
               <h3 class="font-display text-2xl font-bold text-brand-navy dark:text-white mb-2">Envie uma mensagem</h3>
-              <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">Ao enviar, o WhatsApp abre com a mensagem já escrita. É só conferir e mandar.</p>
+              <p class="text-sm text-slate-600 dark:text-slate-300 mb-6">A mensagem vai direto para o e-mail da nossa equipe.</p>
 
-              <form id="contact-form" class="space-y-4">
+              <form id="contact-form" action="contato.php" method="post" class="space-y-4">
+                <div class="hidden" aria-hidden="true">
+                  <label for="cf-website">Não preencha este campo</label>
+                  <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+                </div>
+
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div>
-                    <label for="cf-name" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Seu nome</label>
-                    <input id="cf-name" name="name" type="text" required autocomplete="name" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
+                    <label for="cf-name" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Nome</label>
+                    <input id="cf-name" name="nome" type="text" required maxlength="100" autocomplete="name" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
                   </div>
                   <div>
-                    <label for="cf-org" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Organização</label>
-                    <input id="cf-org" name="org" type="text" required autocomplete="organization" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
+                    <label for="cf-email" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">E-mail</label>
+                    <input id="cf-email" name="email" type="email" required maxlength="150" autocomplete="email" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
                   </div>
                 </div>
 
                 <div>
-                  <label for="cf-subject" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Do que vocês precisam?</label>
-                  <select id="cf-subject" name="subject" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none">
-                    <option>Um site ou landing page</option>
-                    <option>Um sistema web</option>
-                    <option>Ainda não sei, quero conversar</option>
-                    <option>Outro assunto</option>
-                  </select>
+                  <label for="cf-subject" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Assunto</label>
+                  <input id="cf-subject" name="assunto" type="text" required maxlength="150" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none" />
                 </div>
 
                 <div>
-                  <label for="cf-message" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Mensagem</label>
-                  <textarea id="cf-message" name="message" rows="5" required placeholder="O que a organização faz e o que vocês gostariam de resolver" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm placeholder:text-slate-500 dark:placeholder:text-slate-400 focus:border-brand-blue outline-none"></textarea>
+                  <label for="cf-message" class="block text-sm font-semibold text-brand-navy dark:text-slate-200 mb-1.5">Conteúdo</label>
+                  <textarea id="cf-message" name="conteudo" rows="5" required maxlength="5000" placeholder="O que a organização faz e o que vocês gostariam de resolver" class="w-full px-4 py-3 rounded-xl bg-brand-light dark:bg-slate-900 border border-slate-200 dark:border-slate-700 text-sm focus:border-brand-blue outline-none placeholder:text-slate-500 dark:placeholder:text-slate-400"></textarea>
                 </div>
 
                 <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
-                  <p id="contact-feedback" class="text-sm text-slate-600 dark:text-slate-300 hidden" role="status">
-                    Se o WhatsApp não abriu, <a href="https://wa.me/5511979528422" target="_blank" rel="noopener" class="font-semibold text-brand-blue dark:text-sky-400 underline underline-offset-4">clique aqui para abrir a conversa</a>.
-                  </p>
+                  <p id="contact-feedback" class="text-sm font-semibold hidden" role="status"></p>
                   <button type="submit" class="px-7 py-3.5 rounded-2xl bg-brand-navy dark:bg-brand-blue hover:bg-brand-blue dark:hover:bg-blue-600 text-white font-semibold text-sm shadow-md transition-colors cursor-pointer ml-auto">
                     Enviar mensagem
                   </button>
@@ -762,23 +760,21 @@
     mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
     mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) closeMobileMenu(); });
 
-    // Formulário: abre o WhatsApp com a mensagem pronta (o site não tem servidor)
-    document.getElementById('contact-form').addEventListener('submit', e => {
-      e.preventDefault();
-      const data = new FormData(e.target);
-      const text = [
-        'Olá, Integra+!',
-        '',
-        `*Nome:* ${data.get('name')}`,
-        `*Organização:* ${data.get('org')}`,
-        `*Preciso de:* ${data.get('subject')}`,
-        '',
-        `*Mensagem:*`,
-        data.get('message')
-      ].join('\n');
-      window.open(`https://wa.me/5511979528422?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-      document.getElementById('contact-feedback').classList.remove('hidden');
-    });
+    // Formulário: mostra o resultado devolvido por contato.php (?contato=ok|invalido|erro)
+    (function () {
+      const status = new URLSearchParams(location.search).get('contato');
+      const messages = {
+        ok: ['Mensagem enviada! Vamos responder no e-mail informado.', 'text-brand-teal'],
+        invalido: ['Confira os campos: nome, e-mail válido, assunto e conteúdo são obrigatórios.', 'text-red-600 dark:text-red-400'],
+        erro: ['Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.', 'text-red-600 dark:text-red-400']
+      };
+      if (!messages[status]) return;
+      const feedback = document.getElementById('contact-feedback');
+      feedback.textContent = messages[status][0];
+      feedback.classList.add(...messages[status][1].split(' '));
+      feedback.classList.remove('hidden');
+      history.replaceState(null, '', location.pathname + location.hash);
+    })();
 
     window.addEventListener('hashchange', route);
     renderTeam();

@@ -21,9 +21,9 @@ Equipe estudantil do IFSP (Instituto Federal de São Paulo) que nasceu de um pro
 ## Capabilities and Constraints
 
 - Ações de extensão (exigidas pela atividade 1.5 do IFSP, iguais para todas as startups): Consultoria, Capacitação, Prestação de Serviço e Projetos de Engenharia. Os serviços de software (sites e landing pages; sistemas web sob medida) ficam dentro de Prestação de Serviço.
-- Contato principal: WhatsApp +55 11 97952-8422 (formulário abre conversa com wa.me); e-mail como alternativa.
+- Contato: formulário (Nome, E-mail, Assunto, Conteúdo) enviado por `contato.php`, que grava na tabela MySQL `mensagens` e envia e-mail ao Scrum Master com `mail()`; WhatsApp +55 11 97952-8422 como alternativa.
 - Fora do escopo (não anunciar): apps mobile, automações/integrações, trilhas de treinamento corporativo.
-- Site estático: `index.html` (início, missão/visão/valores, ações, equipe, localização, dúvidas, contato) e `quem-somos.html` (história e detalhe de cada ação, com âncoras). Hospedagem final com PHP e MySQL; enquanto não houver backend, o formulário de contato não pode simular envio.
+- Site estático: `index.html` (início, missão/visão/valores, ações, equipe, localização, dúvidas, contato) e `quem-somos.html` (história e detalhe de cada ação, com âncoras). Hospedagem final com PHP e MySQL; credenciais em `config.php` (fora do git, modelo em `config.example.php`). No GitHub Pages o formulário não funciona.
 - Indefinido (não inventar): preços/gratuidade, prazos, clientes atendidos, depoimentos, números.
 
 ## Brand Commitments
