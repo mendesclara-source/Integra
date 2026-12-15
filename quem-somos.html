@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+  <title>Quem somos | Integra+</title>
+  <meta name="description" content="A história da Integra+, startup do projeto de curricularização da extensão do IFSP Campus Guarulhos, e as ações de extensão que oferecemos: consultoria, capacitação, prestação de serviço e projetos de engenharia." />
+  <script>
+    // Aplica o tema antes da pintura para evitar o flash de tema errado
+    (function () {
+      const saved = localStorage.getItem('integra_theme');
+      const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              navy: '#131B36',
+              dark: '#0B1120',
+              cardDark: '#131C31',
+              blue: '#1D72F3',
+              teal: '#0FA39C',
+              purple: '#6E38F7',
+              light: '#F8FAFC',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    html { scroll-padding-top: 5.5rem; }
+    :focus-visible { outline: 2px solid #1D72F3; outline-offset: 3px; border-radius: 0.5rem; }
+    ::selection { background: #6E38F7; color: #fff; }
+    input, textarea, select { caret-color: #1D72F3; }
+    h1, h2, h3 { text-wrap: balance; }
+    p { text-wrap: pretty; }
+    details > summary { list-style: none; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chevron { transform: rotate(180deg); }
+    @keyframes fadeIn {
+      from { opacity: 0.4; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-view { animation: fadeIn 0.35s cubic-bezier(0.16, 1, 0.3, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .animate-view { animation: none; }
+      * { transition-duration: 0s !important; }
+    }
+  </style>
+</head>
+<body class="bg-brand-light text-brand-navy dark:bg-brand-dark dark:text-slate-100 font-sans antialiased transition-colors duration-300">
+
+  <!-- Cabeçalho -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/95 dark:bg-brand-dark/95 border-b border-slate-200/80 dark:border-slate-800 transition-colors duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+
+        <a href="index.html" class="flex items-center gap-3 group shrink-0" aria-label="Integra+, voltar ao início">
+          <svg class="h-12 w-auto" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path class="fill-[#131B36] dark:fill-white transition-colors duration-300" d="M74 14C66 14 61 20 59 31L51 73C49 82 44 86 38 86C33 86 30 83 30 79C30 75.5 32.5 73 36 73C39 73 41.5 75 42 78C44 77 45.5 74 46.5 69L54.5 27C56.5 16 63 8 73 8C79 8 83 11.5 83 16C83 19.5 80.5 22 77 22C74 22 71.5 20 71 17C72 15.5 73 14.5 74 14Z"/>
+            <path d="M68 35C68 32.5 70.5 31 72.8 32.2L82 37C83.5 37.8 84.5 39.3 84.5 41V74C84.5 75.7 83.5 77.2 82 78L72.8 82.8C70.5 84 68 82.5 68 80V35Z" fill="#1D72F3"/>
+            <path d="M91 25C91 22.5 93.5 21 95.8 22.2L105 27C106.5 27.8 107.5 29.3 107.5 31V74C107.5 75.7 106.5 77.2 105 78L95.8 82.8C93.5 84 91 82.5 91 80V25Z" fill="#0FA39C"/>
+            <path d="M114 35C114 32.5 116.5 31 118.8 32.2L128 37C129.5 37.8 130.5 39.3 130.5 41V74C130.5 75.7 129.5 77.2 128 78L118.8 82.8C116.5 84 114 82.5 114 80V35Z" fill="#6E38F7"/>
+            <text x="16" y="112" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8" class="fill-[#131B36] dark:fill-white transition-colors duration-300">Integra<tspan fill="#6E38F7">+</tspan></text>
+          </svg>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-1" aria-label="Menu principal">
+          <a href="index.html#acoes" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-blue hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">Ações de extensão</a>
+          <a href="quem-somos.html" aria-current="page" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-purple hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">Quem somos</a>
+          <a href="index.html#equipe" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-blue hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">Equipe</a>
+          <a href="index.html#localizacao" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-purple hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">Localização</a>
+          <a href="index.html#duvidas" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-teal hover:bg-slate-100/80 dark:hover:bg-slate-800/80 transition-colors">Dúvidas</a>
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button id="theme-toggle" type="button" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-brand-navy dark:text-amber-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors cursor-pointer" aria-label="Alternar tema claro ou escuro">
+            <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/>
+            </svg>
+            <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+            </svg>
+          </button>
+
+          <a href="index.html#contato" class="hidden sm:inline-flex px-4 py-2.5 rounded-xl bg-brand-navy dark:bg-brand-blue hover:bg-brand-blue dark:hover:bg-blue-600 text-white text-sm font-semibold shadow-sm transition-colors items-center gap-2">
+            <span>Fale com a gente</span>
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+          </a>
+
+          <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl text-brand-navy dark:text-white hover:bg-slate-100 dark:hover:bg-slate-800" aria-expanded="false" aria-controls="mobile-menu" aria-label="Abrir menu">
+            <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+            </svg>
+            <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="mobile-menu" class="hidden lg:hidden bg-white dark:bg-brand-cardDark border-b border-slate-200 dark:border-slate-800 px-4 pt-2 pb-6 space-y-1.5 shadow-lg">
+      <a href="index.html#acoes" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Ações de extensão</a>
+      <a href="quem-somos.html" aria-current="page" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Quem somos</a>
+      <a href="index.html#equipe" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Equipe</a>
+      <a href="index.html#localizacao" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Localização</a>
+      <a href="index.html#duvidas" class="block px-4 py-3 rounded-xl text-base font-semibold text-slate-700 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800">Dúvidas</a>
+      <div class="pt-2">
+        <a href="index.html#contato" class="block w-full py-3 px-4 rounded-xl bg-brand-blue text-white font-semibold text-center shadow-sm">Fale com a gente</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="pt-20">
+
+    <!-- História -->
+    <section id="historia" class="py-16 md:py-24">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-brand-navy dark:text-white tracking-tight mb-12">Quem somos</h1>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12">
+
+          <div class="lg:col-span-7 flex flex-col gap-8">
+            <div class="space-y-4 text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed">
+              <p>
+                A <strong class="text-brand-navy dark:text-white">Integra+</strong> começou com cinco estudantes do <strong class="text-brand-navy dark:text-white">IFSP (Instituto Federal de São Paulo), Campus Guarulhos</strong>. Somos uma startup que faz parte do <strong class="text-brand-navy dark:text-white">projeto de curricularização da extensão do IFSP Campus Guarulhos</strong>, em que estudantes levam o que aprendem no curso para fora da sala de aula e trabalham junto com a comunidade.
+              </p>
+              <p>
+                Depois de uma pesquisa de campo e de muitas conversas entre o grupo, criamos a Integra+ em outubro de 2026. Hoje somos uma fábrica de software: oferecemos consultoria, capacitação, prestação de serviço e projetos de engenharia para ONGs, projetos sociais e entidades sem fins lucrativos, organizações que fazem um trabalho importante e nem sempre têm alguém para cuidar da tecnologia.
+              </p>
+              <p>
+                Somos estudantes, e dizemos isso com clareza. Cada projeto é feito com cuidado, com prazos combinados e com vocês acompanhando de perto.
+              </p>
+            </div>
+
+            <figure class="flex flex-col lg:flex-1 bg-white dark:bg-brand-cardDark rounded-3xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5">
+              <div class="rounded-2xl overflow-hidden aspect-[16/9] lg:aspect-auto lg:flex-1 lg:min-h-[18rem] bg-slate-200 dark:bg-slate-800">
+                <img src="images/fotogrupo.jpeg" alt="Os cinco integrantes da Integra+ lado a lado, em frente a uma parede clara" class="w-full h-full object-cover" loading="lazy" />
+              </div>
+            </figure>
+          </div>
+
+          <div class="lg:col-span-5">
+            <div class="bg-brand-navy dark:bg-brand-cardDark text-white rounded-3xl p-8 sm:p-10 shadow-xl border border-slate-800">
+              <h2 class="font-display text-2xl font-bold mb-8">Nossa história</h2>
+
+              <ol class="space-y-8 relative before:absolute before:inset-y-0 before:left-4 before:-translate-x-px before:w-0.5 before:bg-slate-700">
+                <li class="relative flex items-start gap-5">
+                  <span class="w-8 h-8 rounded-full bg-brand-blue flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10"><span class="w-2.5 h-2.5 rounded-full bg-white"></span></span>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-sky-300">IFSP</p>
+                    <h3 class="font-bold text-lg mt-0.5">O grupo se forma</h3>
+                    <p class="text-sm text-slate-300 mt-1">Cinco estudantes do IFSP Campus Guarulhos se juntam no projeto de curricularização da extensão.</p>
+                  </div>
+                </li>
+                <li class="relative flex items-start gap-5">
+                  <span class="w-8 h-8 rounded-full bg-brand-teal flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10"><span class="w-2.5 h-2.5 rounded-full bg-white"></span></span>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-teal-300">Pesquisa de campo</p>
+                    <h3 class="font-bold text-lg mt-0.5">Ouvir antes de construir</h3>
+                    <p class="text-sm text-slate-300 mt-1">Conversas e entrevistas com pessoas de fora da faculdade orientam o que o grupo decide fazer.</p>
+                  </div>
+                </li>
+                <li class="relative flex items-start gap-5">
+                  <span class="w-8 h-8 rounded-full bg-brand-purple flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10"><span class="w-2.5 h-2.5 rounded-full bg-white"></span></span>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-violet-300">Outubro de 2026</p>
+                    <h3 class="font-bold text-lg mt-0.5">Nasce a Integra+</h3>
+                    <p class="text-sm text-slate-300 mt-1">O grupo ganha nome, identidade e um objetivo em comum.</p>
+                  </div>
+                </li>
+                <li class="relative flex items-start gap-5">
+                  <span class="w-8 h-8 rounded-full bg-white flex items-center justify-center ring-4 ring-brand-navy dark:ring-brand-cardDark shrink-0 z-10"><span class="w-2.5 h-2.5 rounded-full bg-brand-navy"></span></span>
+                  <div>
+                    <p class="text-xs font-bold uppercase tracking-wider text-slate-300">Hoje</p>
+                    <h3 class="font-bold text-lg mt-0.5">Fábrica de software</h3>
+                    <p class="text-sm text-slate-300 mt-1">Quatro ações de extensão para organizações sem fins lucrativos.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Ações de extensão -->
+    <section id="acoes-de-extensao" class="py-20 md:py-28 bg-white/60 dark:bg-brand-cardDark/40 border-y border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white">Nossas ações de extensão</h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
+            Na extensão, o que é estudado no IFSP vira ajuda concreta para quem está fora dele. Estas são as quatro formas como a Integra+ pode apoiar quem nos procura.
+          </p>
+        </div>
+
+        <div class="space-y-8">
+
+          <article id="consultoria" class="scroll-mt-28 rounded-3xl bg-white dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="w-14 h-14 rounded-2xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg>
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy dark:text-white">Consultoria</h3>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">Uma conversa estruturada para entender como a organização usa a tecnologia hoje (site, redes sociais, planilhas, ferramentas) e o que mais atrapalha a rotina. Ao final, vocês recebem recomendações por escrito, em linguagem simples.</p>
+            <h4 class="font-display font-bold text-brand-navy dark:text-white mt-6 mb-3">Como ajuda a sua organização</h4>
+            <ul class="space-y-2.5 text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Diagnóstico do que já existe e do que está faltando.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Indicação de ferramentas, de preferência gratuitas, para cada necessidade.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Um plano do que fazer primeiro, para não gastar tempo nem dinheiro à toa.</span></li>
+            </ul>
+          </article>
+
+
+          <article id="capacitacao" class="scroll-mt-28 rounded-3xl bg-white dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="w-14 h-14 rounded-2xl bg-brand-teal text-white flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14l9-5-9-5-9 5 9 5z" stroke-width="2" stroke-linejoin="round"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 11.5v4.5c0 1.5 2.7 3 6 3s6-1.5 6-3v-4.5M21 9v6"/></svg>
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy dark:text-white">Capacitação</h3>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">Oficinas práticas, presenciais ou on-line, para a equipe e os voluntários da organização ganharem autonomia com ferramentas digitais. O conteúdo é montado a partir do que vocês usam ou vão passar a usar.</p>
+            <h4 class="font-display font-bold text-brand-navy dark:text-white mt-6 mb-3">Como ajuda a sua organização</h4>
+            <ul class="space-y-2.5 text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Treinamento para atualizar o site e usar o sistema entregue.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Oficinas sobre ferramentas do dia a dia, como planilhas e documentos compartilhados.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Boas práticas de segurança, como senhas e contas compartilhadas.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Material de apoio escrito para consultar depois.</span></li>
+            </ul>
+          </article>
+
+
+          <article id="prestacao-de-servico" class="scroll-mt-28 rounded-3xl bg-white dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="w-14 h-14 rounded-2xl bg-brand-purple text-white flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2" stroke-width="2"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 21h8M12 17v4M9.5 8.5L7 11l2.5 2.5M14.5 8.5L17 11l-2.5 2.5"/></svg>
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy dark:text-white">Prestação de Serviço</h3>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">Desenvolvemos a solução para vocês: sites, landing pages e sistemas web sob medida, que funcionam no navegador do computador e do celular, sem precisar instalar nada.</p>
+            <h4 class="font-display font-bold text-brand-navy dark:text-white mt-6 mb-3">Como ajuda a sua organização</h4>
+            <ul class="space-y-2.5 text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Presença na internet para ser encontrado e receber contatos e doações.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Processos tirados do papel e das planilhas soltas.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Entrega com instruções de uso e suporte combinado desde o início.</span></li>
+            </ul>
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mt-8">
+            <article class="rounded-3xl bg-brand-light dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8">
+              <div class="flex items-center gap-4 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-brand-blue text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>
+                </span>
+                <h4 class="font-display text-xl font-bold text-brand-navy dark:text-white">Sites e landing pages</h4>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Para ser encontrado, explicar o que você faz e receber contatos. Um site completo ou uma página única para um produto, serviço ou evento.
+              </p>
+              <h5 class="font-bold text-sm text-brand-navy dark:text-white mt-6 mb-3">Pode incluir</h5>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Páginas institucionais</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Portfólio e galeria de fotos</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Botão de contato no WhatsApp</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Mapa e redes sociais</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Formulário de contato</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-blue shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Textos fáceis de atualizar</li>
+              </ul>
+            </article>
+
+            <article class="rounded-3xl bg-brand-light dark:bg-slate-900/50 border border-slate-200/80 dark:border-slate-800 p-6 sm:p-8">
+              <div class="flex items-center gap-4 mb-5">
+                <span class="w-12 h-12 rounded-2xl bg-brand-purple text-white flex items-center justify-center shrink-0">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"/></svg>
+                </span>
+                <h4 class="font-display text-xl font-bold text-brand-navy dark:text-white">Sistemas web sob medida</h4>
+              </div>
+              <p class="text-slate-600 dark:text-slate-300 leading-relaxed">
+                Para tirar processos do papel e das planilhas soltas. Um sistema feito para a sua rotina, com acesso pela internet para quem precisa usar.
+              </p>
+              <h5 class="font-bold text-sm text-brand-navy dark:text-white mt-6 mb-3">Pode incluir</h5>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-2.5 text-sm text-slate-600 dark:text-slate-300">
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-purple shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Cadastro de clientes</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-purple shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Agendamentos e reservas</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-purple shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Controle de estoque</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-purple shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Pedidos e vendas</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-purple shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Acesso por usuário</li>
+                <li class="flex gap-2.5"><svg class="w-4 h-4 mt-0.5 text-brand-purple shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>Painéis e relatórios</li>
+              </ul>
+            </article>
+            </div>
+          </article>
+
+
+          <article id="projetos-de-engenharia" class="scroll-mt-28 rounded-3xl bg-white dark:bg-brand-cardDark border border-slate-200/80 dark:border-slate-800 p-6 sm:p-10">
+            <div class="flex items-center gap-4 mb-5">
+              <span class="w-14 h-14 rounded-2xl bg-brand-navy dark:bg-brand-blue text-white flex items-center justify-center shrink-0">
+                <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+              </span>
+              <h3 class="font-display text-2xl sm:text-3xl font-bold text-brand-navy dark:text-white">Projetos de Engenharia</h3>
+            </div>
+            <p class="text-slate-600 dark:text-slate-300 text-base sm:text-lg leading-relaxed max-w-3xl">Aplicamos engenharia de software para planejar uma solução do zero, antes de qualquer linha de código. É indicado para ideias maiores, projetos que vão buscar financiamento ou que outra equipe vai desenvolver depois.</p>
+            <h4 class="font-display font-bold text-brand-navy dark:text-white mt-6 mb-3">Como ajuda a sua organização</h4>
+            <ul class="space-y-2.5 text-slate-600 dark:text-slate-300">
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Levantamento e documentação dos requisitos com quem vai usar.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Protótipo das telas para validar a ideia antes de construir.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Modelagem de dados e definição da arquitetura.</span></li>
+                <li class="flex items-start gap-3"><svg class="w-4 h-4 mt-1 text-brand-teal shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg><span>Documentação técnica que pode acompanhar editais e propostas.</span></li>
+            </ul>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Como trabalhamos -->
+    <section id="como-trabalhamos" class="py-20 md:py-28">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-14">
+          <h2 class="font-display text-3xl sm:text-4xl font-extrabold text-brand-navy dark:text-white">Como trabalhamos</h2>
+          <p class="text-slate-600 dark:text-slate-300 mt-4 text-base sm:text-lg leading-relaxed">
+            Do primeiro contato até o site no ar, vocês sabem em que etapa o projeto está e o que vem depois.
+          </p>
+        </div>
+
+        <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-x-6 gap-y-10">
+          <li class="lg:pr-2">
+            <span class="flex w-10 h-10 rounded-full bg-brand-blue text-white font-display font-extrabold items-center justify-center mb-4">1</span>
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white">Conversa</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">Vocês contam o que a organização faz e o que está difícil hoje. Não precisa chegar com nada pronto.</p>
+          </li>
+          <li class="lg:pr-2">
+            <span class="flex w-10 h-10 rounded-full bg-brand-teal text-white font-display font-extrabold items-center justify-center mb-4">2</span>
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white">Levantamento</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">Entendemos quem vai usar, o que é essencial e o que pode esperar. Combinamos o escopo por escrito.</p>
+          </li>
+          <li class="lg:pr-2">
+            <span class="flex w-10 h-10 rounded-full bg-brand-purple text-white font-display font-extrabold items-center justify-center mb-4">3</span>
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white">Protótipo</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">Mostramos como as telas vão ficar antes de programar, enquanto mudar ainda é fácil.</p>
+          </li>
+          <li class="lg:pr-2">
+            <span class="flex w-10 h-10 rounded-full bg-brand-blue text-white font-display font-extrabold items-center justify-center mb-4">4</span>
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white">Desenvolvimento</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">Construímos em etapas curtas e mostramos o andamento para vocês acompanharem e opinarem.</p>
+          </li>
+          <li class="lg:pr-2">
+            <span class="flex w-10 h-10 rounded-full bg-brand-teal text-white font-display font-extrabold items-center justify-center mb-4">5</span>
+            <h3 class="font-display text-lg font-bold text-brand-navy dark:text-white">Entrega</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 leading-relaxed">Colocamos no ar, mostramos como usar e deixamos instruções escritas para quem vai cuidar dele.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Chamada -->
+    <section class="py-16 md:py-20 bg-white dark:bg-brand-cardDark/40 border-t border-slate-200/80 dark:border-slate-800">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="font-display text-3xl font-extrabold text-brand-navy dark:text-white">Quer saber qual ação combina com a sua organização?</h2>
+        <p class="text-slate-600 dark:text-slate-300 mt-4 leading-relaxed">Conte o que vocês fazem e o que está difícil hoje. A gente ajuda a escolher.</p>
+        <div class="mt-8 flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="index.html#contato" class="px-7 py-3.5 rounded-2xl bg-brand-blue hover:bg-blue-700 text-white font-semibold shadow-lg shadow-brand-blue/25 transition-colors">Fale com a gente</a>
+          <a href="index.html#equipe" class="px-7 py-3.5 rounded-2xl bg-white dark:bg-brand-cardDark hover:bg-slate-50 dark:hover:bg-slate-800 text-brand-navy dark:text-white border border-slate-200 dark:border-slate-700 font-semibold shadow-sm transition-colors">Conheça a equipe</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Rodapé -->
+  <footer class="bg-white dark:bg-brand-dark border-t border-slate-200 dark:border-slate-800 pt-14 pb-10 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-10 pb-10 border-b border-slate-100 dark:border-slate-800">
+
+        <div class="md:col-span-2 space-y-4">
+          <a href="index.html" class="inline-block" aria-label="Integra+, voltar ao início">
+            <svg class="h-12 w-auto" viewBox="0 0 180 120" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path class="fill-[#131B36] dark:fill-white" d="M74 14C66 14 61 20 59 31L51 73C49 82 44 86 38 86C33 86 30 83 30 79C30 75.5 32.5 73 36 73C39 73 41.5 75 42 78C44 77 45.5 74 46.5 69L54.5 27C56.5 16 63 8 73 8C79 8 83 11.5 83 16C83 19.5 80.5 22 77 22C74 22 71.5 20 71 17C72 15.5 73 14.5 74 14Z"/>
+              <path d="M68 35C68 32.5 70.5 31 72.8 32.2L82 37C83.5 37.8 84.5 39.3 84.5 41V74C84.5 75.7 83.5 77.2 82 78L72.8 82.8C70.5 84 68 82.5 68 80V35Z" fill="#1D72F3"/>
+              <path d="M91 25C91 22.5 93.5 21 95.8 22.2L105 27C106.5 27.8 107.5 29.3 107.5 31V74C107.5 75.7 106.5 77.2 105 78L95.8 82.8C93.5 84 91 82.5 91 80V25Z" fill="#0FA39C"/>
+              <path d="M114 35C114 32.5 116.5 31 118.8 32.2L128 37C129.5 37.8 130.5 39.3 130.5 41V74C130.5 75.7 129.5 77.2 128 78L118.8 82.8C116.5 84 114 82.5 114 80V35Z" fill="#6E38F7"/>
+              <text x="16" y="112" font-family="'Plus Jakarta Sans', 'Inter', sans-serif" font-weight="800" font-size="31" letter-spacing="-0.8" class="fill-[#131B36] dark:fill-white">Integra<tspan fill="#6E38F7">+</tspan></text>
+            </svg>
+          </a>
+          <p class="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+            Fábrica de software formada por estudantes do IFSP. Desenvolvemos sites e sistemas web para organizações sem fins lucrativos.
+          </p>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-brand-navy dark:text-white mb-4">Navegação</h2>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="index.html#acoes" class="hover:text-brand-blue transition-colors">Ações de extensão</a></li>
+            <li><a href="quem-somos.html" class="hover:text-brand-blue transition-colors">Quem somos</a></li>
+            <li><a href="index.html#localizacao" class="hover:text-brand-blue transition-colors">Localização</a></li>
+            <li><a href="index.html#duvidas" class="hover:text-brand-blue transition-colors">Dúvidas</a></li>
+            <li><a href="index.html#contato" class="hover:text-brand-blue transition-colors">Contato</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2 class="font-display font-bold text-brand-navy dark:text-white mb-4">Equipe</h2>
+          <ul class="space-y-2.5 text-sm text-slate-600 dark:text-slate-400">
+            <li><a href="index.html#equipe/carlos-alexandre" class="hover:text-brand-blue transition-colors">Carlos Alexandre</a></li>
+            <li><a href="index.html#equipe/fernando" class="hover:text-brand-blue transition-colors">Fernando</a></li>
+            <li><a href="index.html#equipe/isaac-menezes" class="hover:text-brand-blue transition-colors">Isaac Menezes</a></li>
+            <li><a href="index.html#equipe/larissa-costa" class="hover:text-brand-blue transition-colors">Larissa Costa</a></li>
+            <li><a href="index.html#equipe/maria-clara-lopes-mendes" class="hover:text-brand-blue transition-colors">Maria Clara Lopes Mendes</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500 dark:text-slate-400">
+        <p>© 2026 Integra+</p>
+        <p>Estudantes do Instituto Federal de São Paulo (IFSP), Campus Guarulhos</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Tema claro / escuro
+    document.getElementById('theme-toggle').addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('integra_theme', isDark ? 'dark' : 'light');
+    });
+
+    // Menu mobile
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    function setMobileMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      document.getElementById('menu-icon-open').classList.toggle('hidden', open);
+      document.getElementById('menu-icon-close').classList.toggle('hidden', !open);
+      mobileMenuBtn.setAttribute('aria-expanded', open);
+      mobileMenuBtn.setAttribute('aria-label', open ? 'Fechar menu' : 'Abrir menu');
+    }
+
+    mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
+    mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) setMobileMenu(false); });
+  </script>
+</body>
+</html>
