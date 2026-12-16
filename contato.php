@@ -3,6 +3,12 @@
 
 function voltar(string $status): void
 {
+    // Envio pelo JavaScript (fetch): responde JSON, sem recarregar a página
+    if (strpos($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json') !== false) {
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(['status' => $status]);
+        exit;
+    }
     header('Location: index.html?contato=' . $status . '#contato', true, 303);
     exit;
 }

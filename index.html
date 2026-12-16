@@ -760,21 +760,49 @@
     mobileMenuBtn.addEventListener('click', () => setMobileMenu(mobileMenu.classList.contains('hidden')));
     mobileMenu.addEventListener('click', e => { if (e.target.closest('a')) closeMobileMenu(); });
 
-    // Formulário: mostra o resultado devolvido por contato.php (?contato=ok|invalido|erro)
-    (function () {
-      const status = new URLSearchParams(location.search).get('contato');
-      const messages = {
-        ok: ['Mensagem enviada! Vamos responder no e-mail informado.', 'text-brand-teal'],
-        invalido: ['Confira os campos: nome, e-mail válido, assunto e conteúdo são obrigatórios.', 'text-red-600 dark:text-red-400'],
-        erro: ['Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.', 'text-red-600 dark:text-red-400']
-      };
-      if (!messages[status]) return;
-      const feedback = document.getElementById('contact-feedback');
-      feedback.textContent = messages[status][0];
-      feedback.classList.add(...messages[status][1].split(' '));
-      feedback.classList.remove('hidden');
+    // Formulário: envia para contato.php sem recarregar a página
+    const contactForm = document.getElementById('contact-form');
+    const contactFeedback = document.getElementById('contact-feedback');
+    const contactMessages = {
+      ok: ['Mensagem enviada! Vamos responder no e-mail informado.', 'text-brand-teal'],
+      invalido: ['Confira os campos: nome, e-mail válido, assunto e conteúdo são obrigatórios.', 'text-red-600 dark:text-red-400'],
+      erro: ['Não foi possível enviar agora. Tente de novo ou fale pelo WhatsApp.', 'text-red-600 dark:text-red-400']
+    };
+
+    function showContactStatus(status) {
+      const [text, classes] = contactMessages[status] || contactMessages.erro;
+      contactFeedback.className = 'text-sm font-semibold ' + classes;
+      contactFeedback.textContent = text;
+    }
+
+    contactForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const button = contactForm.querySelector('button[type="submit"]');
+      button.disabled = true;
+      button.textContent = 'Enviando...';
+      try {
+        const response = await fetch(contactForm.action, {
+          method: 'POST',
+          body: new FormData(contactForm),
+          headers: { Accept: 'application/json' }
+        });
+        const { status } = await response.json();
+        showContactStatus(status);
+        if (status === 'ok') contactForm.reset();
+      } catch {
+        showContactStatus('erro');
+      } finally {
+        button.disabled = false;
+        button.textContent = 'Enviar mensagem';
+      }
+    });
+
+    // Sem JavaScript o envio recarrega a página com ?contato=status
+    const contactStatus = new URLSearchParams(location.search).get('contato');
+    if (contactStatus) {
+      showContactStatus(contactStatus);
       history.replaceState(null, '', location.pathname + location.hash);
-    })();
+    }
 
     window.addEventListener('hashchange', route);
     renderTeam();
